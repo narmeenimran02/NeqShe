@@ -1,31 +1,46 @@
-import { ShopPageShell } from "@/components/shop-page-shell"
+import { DesignGallery } from "@/components/design-gallery"
 
-const products = [
+const designs = [
   {
-    name: "Classic Tumbler",
-    subtitle: "Everyday carry",
-    description: "A sleek, personal tumbler made for daily routines and travel.",
+    title: "Father's Day Tumbler",
+    subtitle: "Bold, classic, and personal.",
+    imageSrc: "/shop/tumblers.jpg",
+    theme: "Fathers Day",
   },
   {
-    name: "Soft Touch Tumbler",
-    subtitle: "Comfort in hand",
-    description: "A smooth finish with bold personal design details that stand out.",
+    title: "Teacher Gift Tumbler",
+    subtitle: "Warm and thoughtful.",
+    imageSrc: "/shop/tumblers.jpg",
+    theme: "Teachers",
   },
   {
-    name: "Studio Tumbler",
-    subtitle: "Made to impress",
-    description: "A polished, modern pick for gifts, events, and custom collections.",
+    title: "Mum's Keepsake Tumbler",
+    subtitle: "Soft and sentimental.",
+    imageSrc: "/shop/tumblers.jpg",
+    theme: "Mothers",
+  },
+  {
+    title: "Family Tumbler",
+    subtitle: "A gift with heart.",
+    imageSrc: "/shop/tumblers.jpg",
+    theme: "Family",
+  },
+  {
+    title: "Birthday Tumbler",
+    subtitle: "Bright and celebratory.",
+    imageSrc: "/shop/tumblers.jpg",
+    theme: "Occasions",
   },
 ]
 
 export default function TumblersPage() {
   return (
-    <ShopPageShell
+    <DesignGallery
       eyebrow="Shop"
-      title="Tumblers"
-      description="Custom tumblers with a clean, personal finish built for everyday use."
-      items={products}
+      title="Tumblers designs"
+      description="Browse personalised tumbler designs by theme and occasion."
       backHref="/shop"
+      items={designs}
     />
   )
 }

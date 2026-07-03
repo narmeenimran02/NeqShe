@@ -1,31 +1,46 @@
-import { ShopPageShell } from "@/components/shop-page-shell"
+import { DesignGallery } from "@/components/design-gallery"
 
-const products = [
+const designs = [
   {
-    name: "Classic Magnet",
-    subtitle: "Small and sweet",
-    description: "A simple, personal keepsake for fridges, lockers, and gift bags.",
+    title: "Father's Day Magnet",
+    subtitle: "Small but meaningful.",
+    imageSrc: "/shop/magnets-badges.jpg",
+    theme: "Fathers Day",
   },
   {
-    name: "Badge Set",
-    subtitle: "Made to gift",
-    description: "Perfect for birthdays, events, and memorable little moments.",
+    title: "Teacher Badge",
+    subtitle: "A kind little keepsake.",
+    imageSrc: "/shop/magnets-badges.jpg",
+    theme: "Teachers",
   },
   {
-    name: "Custom Shapes",
-    subtitle: "Your design, your way",
-    description: "Choose a shape, add your artwork, and make it feel truly yours.",
+    title: "Mother's Day Badge",
+    subtitle: "Soft and sentimental.",
+    imageSrc: "/shop/magnets-badges.jpg",
+    theme: "Mothers",
+  },
+  {
+    title: "Family Magnet",
+    subtitle: "Perfect for memories and milestones.",
+    imageSrc: "/shop/magnets-badges.jpg",
+    theme: "Family",
+  },
+  {
+    title: "Occasion Badge",
+    subtitle: "Lovely for gifting and celebrating.",
+    imageSrc: "/shop/magnets-badges.jpg",
+    theme: "Occasions",
   },
 ]
 
 export default function MagnetsBadgesPage() {
   return (
-    <ShopPageShell
+    <DesignGallery
       eyebrow="Shop"
-      title="Magnets & Badges"
-      description="Personalised keepsakes that feel just as special as the memories they carry."
-      items={products}
+      title="Magnets & Badges designs"
+      description="Browse personalised keepsake designs by theme and occasion."
       backHref="/shop"
+      items={designs}
     />
   )
 }

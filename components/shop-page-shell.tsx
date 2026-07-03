@@ -45,6 +45,14 @@ export function ShopPageShell({
           </p>
         </div>
 
+        {backHref ? (
+          <div className="mb-8">
+            <Link href={backHref} className="text-sm font-medium text-primary hover:underline">
+              ← Back to all collections
+            </Link>
+          </div>
+        ) : null}
+
         <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => {
             const card = (
@@ -105,13 +113,6 @@ export function ShopPageShell({
           })}
         </div>
 
-        {backHref ? (
-          <div className="mt-8">
-            <Link href={backHref} className="text-sm font-medium text-primary hover:underline">
-              ← Back to all collections
-            </Link>
-          </div>
-        ) : null}
       </main>
       <SiteFooter />
     </div>

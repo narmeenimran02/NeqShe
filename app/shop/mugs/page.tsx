@@ -1,31 +1,46 @@
-import { ShopPageShell } from "@/components/shop-page-shell"
+import { DesignGallery } from "@/components/design-gallery"
 
-const products = [
+const designs = [
   {
-    name: "Everyday Mug",
-    subtitle: "Daily ritual",
-    description: "A warm, personal favourite for coffee mornings and tea breaks.",
+    title: "Father's Day Mug",
+    subtitle: "Classic and heartfelt.",
+    imageSrc: "/shop/mugs.jpg",
+    theme: "Fathers Day",
   },
   {
-    name: "Gift Mug",
-    subtitle: "Made to share",
-    description: "Ideal for birthdays, thank-you gifts, and thoughtful little surprises.",
+    title: "Teacher Mug",
+    subtitle: "A thoughtful desk favourite.",
+    imageSrc: "/shop/mugs.jpg",
+    theme: "Teachers",
   },
   {
-    name: "Studio Mug",
-    subtitle: "Creative finish",
-    description: "A polished, custom look for your home, desk, or studio space.",
+    title: "Mother's Day Mug",
+    subtitle: "Soft, warm, and personal.",
+    imageSrc: "/shop/mugs.jpg",
+    theme: "Mothers",
+  },
+  {
+    title: "Family Mug",
+    subtitle: "Perfect for shared mornings.",
+    imageSrc: "/shop/mugs.jpg",
+    theme: "Family",
+  },
+  {
+    title: "Birthday Mug",
+    subtitle: "Bright and celebratory.",
+    imageSrc: "/shop/mugs.jpg",
+    theme: "Occasions",
   },
 ]
 
 export default function MugsPage() {
   return (
-    <ShopPageShell
+    <DesignGallery
       eyebrow="Shop"
-      title="Mugs"
-      description="Hand-finished mugs made for cosy mornings and personal gifting."
-      items={products}
+      title="Mugs designs"
+      description="Browse personalised mug designs by theme and occasion."
       backHref="/shop"
+      items={designs}
     />
   )
 }

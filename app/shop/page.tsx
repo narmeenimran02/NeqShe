@@ -2,13 +2,13 @@ import { ShopPageShell } from "@/components/shop-page-shell"
 
 const collections = [
   {
-    name: "Magnets & Badges",
-    subtitle: "Tiny treasures",
+    name: "Tumblers",
+    subtitle: "Daily essentials",
     description:
-      "Personalised keepsakes for bags, lockers, gifts, and everyday memories.",
-    href: "/shop/magnets-badges",
-    imageSrc: "/shop/magnets-badges.jpg",
-    hoverImageSrc: "/shop/magnets-badges-hover.jpg",
+      "Sublimated tumblers made to travel with your style and personality.",
+    href: "/shop/tumblers",
+    imageSrc: "/shop/tumblers.jpg",
+    hoverImageSrc: "/shop/tumblers-hover.jpg",
   },
   {
     name: "Mugs",
@@ -20,13 +20,13 @@ const collections = [
     hoverImageSrc: "/shop/mugs-hover.jpg",
   },
   {
-    name: "Tumblers",
-    subtitle: "Daily essentials",
+    name: "Magnets & Badges",
+    subtitle: "Tiny treasures",
     description:
-      "Sublimated tumblers made to travel with your style and personality.",
-    href: "/shop/tumblers",
-    imageSrc: "/shop/tumblers.jpg",
-    hoverImageSrc: "/shop/tumblers-hover.jpg",
+      "Personalised keepsakes for bags, lockers, gifts, and everyday memories.",
+    href: "/shop/magnets-badges",
+    imageSrc: "/shop/magnets-badges.jpg",
+    hoverImageSrc: "/shop/magnets-badges-hover.jpg",
   },
 ]
 
