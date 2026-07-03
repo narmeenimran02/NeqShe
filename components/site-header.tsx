@@ -7,10 +7,10 @@ import { ShoppingBag, Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const NAV = [
-  { label: "Shop", href: "#shop" },
-  { label: "Personalise", href: "#personalise" },
-  { label: "How it works", href: "#process" },
-  { label: "Our story", href: "#story" },
+  { label: "Shop", href: "/shop" },
+  { label: "Personalise", href: "/#personalise" },
+  { label: "How it works", href: "/#process" },
+  { label: "Our story", href: "/#story" },
 ]
 
 export function SiteHeader() {
