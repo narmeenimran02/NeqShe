@@ -26,7 +26,7 @@ export function SiteHeader() {
             width={420}
             height={150}
             priority
-            className="h-28 w-auto object-contain"
+            className="h-30 w-auto object-contain"
           />
         </Link>
 

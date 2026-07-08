@@ -1,7 +1,6 @@
 import Image from "next/image"
 import Link from "next/link"
 import { SiteFooter } from "@/components/site-footer"
-import { SiteHeader } from "@/components/site-header"
 
 type ShopItem = {
   name: string
@@ -31,7 +30,6 @@ export function ShopPageShell({
 }: ShopPageShellProps) {
   return (
     <div className="min-h-dvh bg-background">
-      <SiteHeader />
       <main className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
         <div className="mb-10 max-w-2xl">
           <p className="mb-3 text-xs font-medium uppercase tracking-[0.3em] text-accent-foreground/70">
@@ -56,7 +54,7 @@ export function ShopPageShell({
         <div className="grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => {
             const card = (
-              <article className="flex h-full flex-col justify-between bg-card p-8 transition-all duration-300 hover:-translate-y-1 hover:bg-secondary/50">
+              <article className="flex h-full flex-col justify-between bg-card p-8">
                 <div>
                   <div className="relative mb-6 overflow-hidden rounded-xl border border-border/70 bg-secondary/30">
                     <div className="relative aspect-4/3">

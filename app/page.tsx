@@ -1,4 +1,3 @@
-import { SiteHeader } from "@/components/site-header"
 import { Hero } from "@/components/hero"
 import { ValueStrip } from "@/components/value-strip"
 import { Process } from "@/components/process"
@@ -10,7 +9,6 @@ import { SiteFooter } from "@/components/site-footer"
 export default function HomePage() {
   return (
     <div className="min-h-dvh bg-background">
-      <SiteHeader />
       <main>
         <Hero />
         <ValueStrip />

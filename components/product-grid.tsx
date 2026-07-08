@@ -54,7 +54,7 @@ export function ProductGrid() {
               key={p.name}
               className="group overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-lg"
             >
-              <div className="relative aspect-[4/5] overflow-hidden bg-background">
+              <div className="relative aspect-4/5 overflow-hidden bg-background">
                 <span className="absolute left-4 top-4 z-10 rounded-full bg-primary px-3 py-1 text-xs font-medium tracking-wide text-primary-foreground">
                   {p.tag}
                 </span>
