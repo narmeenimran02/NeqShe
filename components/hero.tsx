@@ -61,7 +61,7 @@ export function Hero() {
         <div className="order-1 lg:order-2">
           <div className="mx-auto h-[clamp(22rem,756vw,40rem)] w-full max-w-4xl">
             <Image
-              src="/NeqShe/shadow.png"
+              src="/shadow.png"
               alt="Neqshe products"
               width={500000000000000}
               height={500000000000000}

@@ -7,8 +7,8 @@ const collections = [
     description:
       "Sublimated tumblers made to travel with your style and personality.",
     href: "/shop/tumblers",
-    imageSrc: "/NeqShe/shop/tumblers.jpg",
-    hoverImageSrc: "/NeqShe/shop/tumblers-hover.jpg",
+    imageSrc: "/shop/tumblers.jpg",
+    hoverImageSrc: "/shop/tumblers-hover.jpg",
   },
   {
     name: "Mugs",
@@ -16,8 +16,8 @@ const collections = [
     description:
       "Custom mugs with names, dates, and artwork made for cosy routines.",
     href: "/shop/mugs",
-    imageSrc: "/NeqShe/shop/mugs.jpg",
-    hoverImageSrc: "/NeqShe/shop/mugs-hover.jpg",
+    imageSrc: "/shop/mugs.jpg",
+    hoverImageSrc: "/shop/mugs-hover.jpg",
   },
   {
     name: "Magnets & Badges",
@@ -25,8 +25,8 @@ const collections = [
     description:
       "Personalised keepsakes for bags, lockers, gifts, and everyday memories.",
     href: "/shop/magnets-badges",
-    imageSrc: "/NeqShe/shop/magnets-badges.jpg",
-    hoverImageSrc: "/NeqShe/shop/magnets-badges-hover.jpg",
+    imageSrc: "/shop/magnets-badges.jpg",
+    hoverImageSrc: "/shop/magnets-badges-hover.jpg",
   },
 ]
 
