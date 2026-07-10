@@ -24,7 +24,7 @@ export function SiteFooter() {
         <div className="grid gap-12 lg:grid-cols-[1.4fr_2fr]">
           <div>
             <Image
-              src="/neqshe-logo.png"
+              src="/NeqShe/neqshe-logo.png"
               alt="NeqShe"
               width={420}
               height={150}

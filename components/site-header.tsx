@@ -21,7 +21,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center" aria-label="NeqShe home">
           <Image
-            src="/neqshe-logo.png"
+            src="/NeqShe/neqshe-logo.png"
             alt="NeqShe"
             width={420}
             height={150}

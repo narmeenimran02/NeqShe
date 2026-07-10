@@ -4,7 +4,7 @@ export function Story() {
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="relative aspect-4/3 overflow-hidden rounded-3xl border border-border">
           <video
-            src="/story-workshop.mp4"
+            src="/NeqShe/story-workshop.mp4"
             autoPlay
             loop
             muted
