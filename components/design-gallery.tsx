@@ -38,13 +38,13 @@ export function DesignGallery({
   const { basketItems, basketCount, basketTotal, addItem, removeItem, showBasket, closeBasket, openBasket } =
     useBasket()
 
-  const filters = useMemo(() => {
-    const uniqueFilters = new Set(items.map((item) => item.theme))
+  const filters = useMemo<string[]>(() => {
+    const uniqueFilters = new Set(items.map((item: GalleryItem) => item.theme))
     return ["All", ...Array.from(uniqueFilters)]
   }, [items])
 
   const visibleItems =
-    activeFilter === "All" ? items : items.filter((item) => item.theme === activeFilter)
+    activeFilter === "All" ? items : items.filter((item: GalleryItem) => item.theme === activeFilter)
 
   const handleOpenItem = (item: GalleryItem) => {
     setSelectedItem(item)
@@ -226,7 +226,7 @@ export function DesignGallery({
                       <div className="flex items-center gap-3 rounded-full border border-border px-3 py-2">
                         <button
                           type="button"
-                          onClick={() => setQuantity((value) => Math.max(1, value - 1))}
+                          onClick={() => setQuantity((value: number) => Math.max(1, value - 1))}
                           className="text-lg leading-none text-foreground"
                         >
                           −
@@ -234,7 +234,7 @@ export function DesignGallery({
                         <span className="min-w-6 text-center font-medium text-foreground">{quantity}</span>
                         <button
                           type="button"
-                          onClick={() => setQuantity((value) => value + 1)}
+                          onClick={() => setQuantity((value: number) => value + 1)}
                           className="text-lg leading-none text-foreground"
                         >
                           +
@@ -293,7 +293,7 @@ export function DesignGallery({
             <div className="grid flex-1 gap-8 lg:grid-cols-[1.15fr_0.85fr]">
               <div className="space-y-4">
                 {basketItems.length ? (
-                  basketItems.map((item) => (
+                  basketItems.map((item: { title: string; theme: string; price: number; quantity: number }) => (
                     <div key={item.title} className="rounded-3xl border border-border bg-card p-5 shadow-sm">
                       <div className="flex items-start justify-between gap-4">
                         <div>
