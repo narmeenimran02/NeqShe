@@ -21,7 +21,7 @@ const collections = [
   },
   {
     name: "Magnets & Badges",
-    subtitle: "Tiny treasures",
+    subtitle: "Small treasures",
     description:
       "Personalised keepsakes for bags, lockers, gifts, and everyday memories.",
     href: "/shop/magnets-badges",
