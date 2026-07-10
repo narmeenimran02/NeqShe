@@ -81,7 +81,7 @@ export default function TumblersPage() {
 
           <section className="space-y-4">
             <div className="overflow-hidden rounded-[32px] border border-border bg-background shadow-sm">
-              <div className="h-[560px] min-h-[420px]">
+              <div className="h-560px min-h-420px">
                 <TumblerGlbViewer cameraDistance={cameraDistance} />
               </div>
             </div>
