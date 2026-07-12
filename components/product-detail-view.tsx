@@ -46,7 +46,7 @@ export function ProductDetailView({ product, backHref, backLabel }: ProductDetai
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="mx-auto w-full max-w-md">
             <div className="relative overflow-hidden rounded-[32px] border border-border bg-card">
-              <div className="relative aspect-[4/5]">
+              <div className="relative aspect-4/5">
                 <Image
                   src={images[activeImage] || "/placeholder.jpg"}
                   alt={product.title}
@@ -112,33 +112,9 @@ export function ProductDetailView({ product, backHref, backLabel }: ProductDetai
       </main>
 
       {showAddedToast && (
-        <div className="fixed bottom-5 right-5 z-50">
-          <div className="pointer-events-none absolute inset-x-[-170px] inset-y-[-120px] -z-10 flex items-center justify-center">
-            {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19].map((piece) => {
-              const colors = ["bg-primary", "bg-accent", "bg-foreground", "bg-pink-400", "bg-yellow-400"]
-              const color = colors[piece % colors.length]
-              const angle = (piece / 20) * Math.PI * 2
-              const radius = 30 + (piece % 6) * 24
-              const x = Math.cos(angle) * radius
-              const y = Math.sin(angle) * radius
-              return (
-                <span
-                  key={piece}
-                  className={`absolute h-3.5 w-3.5 rounded-full ${color}`}
-                  style={{
-                    transform: `translate(${x}px, ${y}px)`,
-                    opacity: 1,
-                    animation: "pop 0.25s ease-out forwards",
-                    boxShadow: "0 0 0 2px rgba(255,255,255,0.7)",
-                  }}
-                />
-              )
-            })}
-          </div>
-          <div className="flex items-center gap-2 rounded-full border border-primary/20 bg-background/95 px-4 py-3 text-sm font-medium text-foreground shadow-[0_10px_35px_rgba(0,0,0,0.15)] backdrop-blur animate-[bounce_0.3s_ease-out]">
-            <span className="text-base">✨</span>
-            <span>Added to basket</span>
-          </div>
+        <div className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full border border-primary/20 bg-background/95 px-4 py-3 text-sm font-medium text-foreground shadow-[0_10px_35px_rgba(0,0,0,0.15)] backdrop-blur animate-[bounce_0.3s_ease-out]">
+          <span className="text-base">✓</span>
+          <span>Added to basket</span>
         </div>
       )}
     </div>
