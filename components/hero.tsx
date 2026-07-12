@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button"
 export function Hero() {
   return (
     <section className="paper-grain relative overflow-hidden">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-0.001 px-4 pb-8 pt-6 sm:px-6 lg:grid-cols-2 lg:gap-0.001 lg:px-8 lg:pb-16 lg:pt-10">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-6 px-4 pb-12 pt-8 sm:px-6 lg:grid-cols-2 lg:gap-8 lg:px-8 lg:pb-16 lg:pt-12">
         {/* LEFT: all the text */}
         <div className="order-2 text-center lg:order-1 lg:text-left">
           {/* eyebrow */}
@@ -35,11 +35,11 @@ export function Hero() {
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
             <Button
-              render={<Link href="#personalise" />}
+              render={<Link href="/shop" />}
               size="lg"
               className="rounded-full px-8"
             >
-              Design your bottle
+              Start shopping
               <ArrowRight className="size-4" />
             </Button>
             <Button
@@ -59,7 +59,7 @@ export function Hero() {
 
         {/* RIGHT: the image */}
         <div className="order-1 lg:order-2">
-          <div className="mx-auto h-[clamp(22rem,756vw,40rem)] w-full max-w-4xl">
+          <div className="mx-auto h-[clamp(24rem,78vw,44rem)] w-full max-w-4xl">
             <Image
               src="/shadow.png"
               alt="Neqshe products"

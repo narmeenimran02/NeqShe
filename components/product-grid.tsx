@@ -4,11 +4,11 @@ import { Button } from "@/components/ui/button"
 
 const PRODUCTS = [
   {
-    name: "The Botanical",
-    desc: "Hand-drawn leaves, cream finish",
+    name: "Arabic calligraphy",
+    desc: "Beautifully intricate, in green",
     price: "£28",
     img: "/products/bottle-floral.png",
-    tag: "Best seller",
+    tag: "calligraphy",
   },
   {
     name: "The Namesake",

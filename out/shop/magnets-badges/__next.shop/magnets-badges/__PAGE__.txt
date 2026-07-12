@@ -1,0 +1,5 @@
+1:"$Sreact.fragment"
+2:I[54439,["/_next/static/chunks/0.8qyjcshr1cu.js","/_next/static/chunks/0npijrxxpfe_~.js","/_next/static/chunks/07ih.7s5-ujzc.js","/_next/static/chunks/0oj_gqyj_v382.js"],"OutletBoundary"]
+3:"$Sreact.suspense"
+0:{"rsc":["$","$1","c",{"children":[["$","main",null,{"className":"flex min-h-screen items-center justify-center px-6 py-24","children":["$","div",null,{"className":"text-center","children":[["$","p",null,{"className":"text-sm uppercase tracking-[0.3em] text-muted-foreground","children":"Shop"}],["$","h1",null,{"className":"mt-3 text-3xl font-semibold tracking-tight","children":"Coming soon"}],["$","p",null,{"className":"mt-3 text-muted-foreground","children":"Magnets & badges will be available soon."}]]}]}],null,["$","$L2",null,{"children":["$","$3",null,{"name":"Next.MetadataOutlet","children":"$@4"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"2uOQkzlqzTQSa5IfFTYuY"}
+4:null

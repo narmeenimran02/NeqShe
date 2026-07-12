@@ -5,15 +5,28 @@ import { Camera, Mail } from "lucide-react"
 const COLS = [
   {
     title: "Shop",
-    links: ["All bottles", "Personalise", "Gift sets", "Accessories"],
+    links: [
+      { label: "Tumblers", href: "/shop/tumblers" },
+      { label: "Mugs", href: "/shop/mugs" },
+      { label: "Badges", href: "/shop/magnets-badges" },
+      { label: "Magnets", href: "/shop/magnets-badges" },
+    ],
   },
   {
     title: "Help",
-    links: ["Track order", "Shipping", "Returns", "Care guide"],
+    links: [
+      { label: "Shipping", href: "/shipping" },
+      { label: "Returns", href: "/returns" },
+      { label: "Care guide", href: "/care-guide" },
+    ],
   },
   {
     title: "Studio",
-    links: ["Our story", "Sustainability", "Wholesale", "Contact"],
+    links: [
+      { label: "Our story", href: "/about#our-story" },
+      { label: "Wholesale", href: "/about#wholesale" },
+      { label: "Contact", href: "/about#contact" },
+    ],
   },
 ]
 
@@ -60,12 +73,12 @@ export function SiteFooter() {
                 </h3>
                 <ul className="mt-4 space-y-3">
                   {col.links.map((link) => (
-                    <li key={link}>
+                    <li key={link.label}>
                       <Link
-                        href="#"
+                        href={link.href}
                         className="text-sm text-muted-foreground transition-colors hover:text-primary"
                       >
-                        {link}
+                        {link.label}
                       </Link>
                     </li>
                   ))}
