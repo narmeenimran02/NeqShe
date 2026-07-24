@@ -31,7 +31,13 @@ export function MugCarousel() {
         <div className="text-center mb-8">
           <p className="text-sm font-medium text-muted-foreground mb-2">Featured Design</p>
           <h2 className="text-3xl font-bold tracking-tight mb-2">{currentProduct.title}</h2>
-          <p className="text-muted-foreground">{currentProduct.subtitle}</p>
+          <p className="text-muted-foreground mb-4">{currentProduct.subtitle}</p>
+          <Link
+            href={`/shop/mugs/${currentProduct.slug}`}
+            className="inline-block bg-foreground text-background px-6 py-2 rounded-lg font-medium hover:bg-foreground/90 transition-colors"
+          >
+            Explore Design
+          </Link>
         </div>
 
         {/* Main Carousel Container */}
@@ -100,14 +106,14 @@ export function MugCarousel() {
         </div>
 
         {/* Bottom Controls */}
-        <div className="mt-8 flex items-center justify-between">
+        <div className="mt-8 flex flex-col items-center gap-4">
           <div className="text-sm text-muted-foreground">
             <span className="font-semibold text-foreground">{currentIndex + 1}</span> of{" "}
             <span className="font-semibold text-foreground">{mugProducts.length}</span>
           </div>
 
           {/* Quick Links to All Designs */}
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2 justify-center">
             {mugProducts.map((product, index) => (
               <Link
                 key={product.slug}
