@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, useContext, useMemo, useState } from "react"
+import { createContext, useContext, useEffect, useMemo, useState } from "react"
 
 type BasketItem = {
   title: string
@@ -8,6 +8,12 @@ type BasketItem = {
   imageSrc?: string
   price: number
   quantity: number
+}
+
+export type FavoriteItem = BasketItem & {
+  slug: string
+  href: string
+  subtitle?: string
 }
 
 type BasketContextValue = {
@@ -19,6 +25,10 @@ type BasketContextValue = {
   removeItem: (title: string) => void
   openBasket: () => void
   closeBasket: () => void
+  favoriteItems: FavoriteItem[]
+  favoriteCount: number
+  toggleFavorite: (item: FavoriteItem) => void
+  isFavorite: (slug: string) => boolean
 }
 
 const BasketContext = createContext<BasketContextValue | undefined>(undefined)
@@ -26,6 +36,25 @@ const BasketContext = createContext<BasketContextValue | undefined>(undefined)
 export function BasketProvider({ children }: { children: React.ReactNode }) {
   const [basketItems, setBasketItems] = useState<BasketItem[]>([])
   const [showBasket, setShowBasket] = useState(false)
+  const [favoriteItems, setFavoriteItems] = useState<FavoriteItem[]>([])
+  const [favoritesLoaded, setFavoritesLoaded] = useState(false)
+
+  useEffect(() => {
+    const storedFavorites = window.localStorage.getItem("neqshe-favourites")
+    if (storedFavorites) {
+      try {
+        setFavoriteItems(JSON.parse(storedFavorites) as FavoriteItem[])
+      } catch {
+        window.localStorage.removeItem("neqshe-favourites")
+      }
+    }
+    setFavoritesLoaded(true)
+  }, [])
+
+  useEffect(() => {
+    if (!favoritesLoaded) return
+    window.localStorage.setItem("neqshe-favourites", JSON.stringify(favoriteItems))
+  }, [favoriteItems, favoritesLoaded])
 
   const basketCount = useMemo(
     () => basketItems.reduce((sum, item) => sum + item.quantity, 0),
@@ -51,6 +80,16 @@ export function BasketProvider({ children }: { children: React.ReactNode }) {
     setShowBasket(true)
   }
 
+  const toggleFavorite = (item: FavoriteItem) => {
+    setFavoriteItems((current) =>
+      current.some((entry) => entry.slug === item.slug)
+        ? current.filter((entry) => entry.slug !== item.slug)
+        : [...current, item],
+    )
+  }
+
+  const isFavorite = (slug: string) => favoriteItems.some((item) => item.slug === slug)
+
   const removeItem = (title: string) => {
     setBasketItems((current) => current.filter((entry) => entry.title !== title))
   }
@@ -69,6 +108,10 @@ export function BasketProvider({ children }: { children: React.ReactNode }) {
         removeItem,
         openBasket,
         closeBasket,
+        favoriteItems,
+        favoriteCount: favoriteItems.length,
+        toggleFavorite,
+        isFavorite,
       }}
     >
       {children}

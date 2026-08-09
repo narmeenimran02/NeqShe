@@ -3,8 +3,9 @@
 import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ShoppingBag, Menu, X } from "lucide-react"
+import { Heart, ShoppingBag, Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import { useBasket } from "@/components/basket-provider"
 
 const NAV = [
   { label: "Shop", href: "/shop" },
@@ -15,6 +16,7 @@ const NAV = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
+  const { basketCount, favoriteCount } = useBasket()
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/80 backdrop-blur-md">
@@ -50,11 +52,21 @@ export function SiteHeader() {
             Start designing
           </Button>
           <Button
+            render={<Link href="/favourites" />}
+            variant="ghost"
+            size="icon"
+            className="relative rounded-full"
+            aria-label={`Favourites (${favoriteCount})`}
+          >
+            <Heart className="size-5" />
+            {favoriteCount > 0 ? <span className="absolute -right-0.5 -top-0.5 flex size-4 items-center justify-center rounded-full bg-primary text-[10px] text-primary-foreground">{favoriteCount}</span> : null}
+          </Button>
+          <Button
             render={<Link href="/basket" />}
             variant="ghost"
             size="icon"
             className="rounded-full"
-            aria-label="Basket"
+            aria-label={`Basket (${basketCount})`}
           >
             <ShoppingBag className="size-5" />
           </Button>
@@ -86,11 +98,20 @@ export function SiteHeader() {
             ))}
             <li>
               <Link
+                href="/favourites"
+                onClick={() => setOpen(false)}
+                className="block rounded-md px-3 py-2.5 text-sm text-foreground/80 hover:bg-secondary hover:text-primary"
+              >
+                Favourites ({favoriteCount})
+              </Link>
+            </li>
+            <li>
+              <Link
                 href="/basket"
                 onClick={() => setOpen(false)}
                 className="block rounded-md px-3 py-2.5 text-sm text-foreground/80 hover:bg-secondary hover:text-primary"
               >
-                Basket
+                Basket ({basketCount})
               </Link>
             </li>
             <li className="pt-2">

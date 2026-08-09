@@ -4,7 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ChevronDown, Heart, SlidersHorizontal, X } from "lucide-react"
 import { useMemo, useState } from "react"
-import { useBasket } from "@/components/basket-provider"
+import { useBasket, type FavoriteItem } from "@/components/basket-provider"
 import { SiteFooter } from "@/components/site-footer"
 import { formatShopPrice, getShopPrice } from "@/lib/shop-data"
 
@@ -15,7 +15,7 @@ type GalleryItem = {
   imageSrc?: string
   previewSrc?: string
   theme: string
-  price?: number
+  price?: number | string
 }
 
 type DesignGalleryProps = {
@@ -39,7 +39,7 @@ export function DesignGallery({
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
   const [sortOrder, setSortOrder] = useState<"featured" | "price-low" | "price-high">("featured")
 
-  const { basketCount } = useBasket()
+  const { basketCount, isFavorite, toggleFavorite } = useBasket()
 
   const filters = useMemo<string[]>(() => {
     const uniqueFilters = new Set(items.map((item: GalleryItem) => item.theme))
@@ -175,17 +175,14 @@ export function DesignGallery({
 
             <div className="grid gap-x-4 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
               {visibleItems.map((item) => (
-                <Link
+                <article
                   key={item.slug}
-                  href={`${productBasePath}/${item.slug}`}
                   className="group relative overflow-hidden rounded-2xl border border-border bg-card text-left transition-shadow hover:shadow-md"
                 >
+                  <Link href={`${productBasePath}/${item.slug}`} className="block">
                   <div className="relative aspect-square overflow-hidden bg-secondary/30">
                     <span className="absolute left-3 top-3 z-10 rounded-full bg-primary px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-primary-foreground">
                       Personalised
-                    </span>
-                    <span className="absolute right-3 top-3 z-10 flex size-8 items-center justify-center rounded-full bg-background/90 text-foreground" aria-hidden="true">
-                      <Heart className="size-4" />
                     </span>
                     <Image
                       src={item.imageSrc || "/placeholder.jpg"}
@@ -217,7 +214,28 @@ export function DesignGallery({
                       {formatShopPrice(item.price)}
                     </p>
                   </div>
-                </Link>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const favorite: FavoriteItem = {
+                        slug: item.slug,
+                        href: `${productBasePath}/${item.slug}`,
+                        title: item.title,
+                        subtitle: item.subtitle,
+                        theme: item.theme,
+                        imageSrc: item.imageSrc,
+                        price: getShopPrice(item.price),
+                        quantity: 1,
+                      }
+                      toggleFavorite(favorite)
+                    }}
+                    className={`absolute right-3 top-3 z-10 flex size-8 items-center justify-center rounded-full bg-background/90 transition-colors ${isFavorite(item.slug) ? "text-primary" : "text-foreground hover:text-primary"}`}
+                    aria-label={isFavorite(item.slug) ? `Remove ${item.title} from favourites` : `Add ${item.title} to favourites`}
+                  >
+                    <Heart className={`size-4 ${isFavorite(item.slug) ? "fill-current" : ""}`} />
+                  </button>
+                </article>
               ))}
             </div>
           </div>
