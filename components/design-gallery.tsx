@@ -2,10 +2,11 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { Menu, X } from "lucide-react"
+import { ChevronDown, Heart, SlidersHorizontal, X } from "lucide-react"
 import { useMemo, useState } from "react"
 import { useBasket } from "@/components/basket-provider"
 import { SiteFooter } from "@/components/site-footer"
+import { formatShopPrice, getShopPrice } from "@/lib/shop-data"
 
 type GalleryItem = {
   slug: string
@@ -36,6 +37,7 @@ export function DesignGallery({
 }: DesignGalleryProps) {
   const [activeFilter, setActiveFilter] = useState("All")
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
+  const [sortOrder, setSortOrder] = useState<"featured" | "price-low" | "price-high">("featured")
 
   const { basketCount } = useBasket()
 
@@ -44,8 +46,12 @@ export function DesignGallery({
     return ["All", ...Array.from(uniqueFilters)]
   }, [items])
 
-  const visibleItems =
-    activeFilter === "All" ? items : items.filter((item: GalleryItem) => item.theme === activeFilter)
+  const visibleItems = useMemo(() => {
+    const filtered = activeFilter === "All" ? [...items] : items.filter((item) => item.theme === activeFilter)
+    if (sortOrder === "price-low") return filtered.sort((a, b) => getShopPrice(a.price) - getShopPrice(b.price))
+    if (sortOrder === "price-high") return filtered.sort((a, b) => getShopPrice(b.price) - getShopPrice(a.price))
+    return filtered
+  }, [activeFilter, items, sortOrder])
 
   const handleFilterChange = (filter: string) => {
     setActiveFilter(filter)
@@ -54,24 +60,26 @@ export function DesignGallery({
 
   return (
     <div className="min-h-dvh bg-background">
-      <main className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="mb-8 max-w-2xl">
-          <p className="mb-3 text-xs font-medium uppercase tracking-[0.3em] text-accent-foreground/70">
-            {eyebrow}
-          </p>
-          <h1 className="font-heading text-4xl font-medium leading-tight text-foreground sm:text-5xl">
-            {title}
-          </h1>
-          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{description}</p>
+      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+        <nav className="mb-10 text-xs text-muted-foreground" aria-label="Breadcrumb">
+          <Link href={backHref} className="hover:text-primary">Home</Link>
+          <span className="mx-2">/</span>
+          <span className="text-foreground">{title}</span>
+        </nav>
+
+        <div className="mb-10 rounded-2xl border border-border bg-secondary/30 px-5 py-8 text-center sm:py-10">
+          <p className="mb-2 text-xs font-medium uppercase tracking-[0.3em] text-accent-foreground/70">{eyebrow}</p>
+          <h1 className="font-heading text-4xl font-medium leading-tight text-foreground sm:text-5xl">{title}</h1>
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">{description}</p>
         </div>
 
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <Link href={backHref} className="text-sm font-medium text-primary hover:underline">
             ← Back to all collections
           </Link>
           <Link
             href="/basket"
-            className="rounded-full border border-border bg-card px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+            className="text-sm font-medium text-foreground transition-colors hover:text-primary"
           >
             Basket ({basketCount})
           </Link>
@@ -88,14 +96,15 @@ export function DesignGallery({
                 onClick={() => setMobileFiltersOpen((open) => !open)}
                 className="flex items-center gap-2 rounded-full border border-border px-3 py-2 text-sm text-foreground"
               >
-                {mobileFiltersOpen ? <X className="size-4" /> : <Menu className="size-4" />}
+                {mobileFiltersOpen ? <X className="size-4" /> : <SlidersHorizontal className="size-4" />}
                 {mobileFiltersOpen ? "Close" : "Menu"}
               </button>
             </div>
 
             <aside className="hidden rounded-2xl border border-border bg-card p-6 lg:block">
-              <p className="mb-4 text-xs font-medium uppercase tracking-[0.3em] text-accent-foreground/70">
-                Themes
+              <p className="mb-4 text-sm font-semibold text-foreground">Filter options</p>
+              <p className="mb-3 text-xs font-medium uppercase tracking-[0.24em] text-muted-foreground">
+                By category
               </p>
               <div className="flex flex-wrap gap-2 lg:flex-col lg:items-start">
                 {filters.map((filter) => {
@@ -144,23 +153,40 @@ export function DesignGallery({
           </div>
 
           <div>
-            <div className="mb-6 flex items-center justify-between">
-              <p className="text-sm font-medium uppercase tracking-[0.24em] text-muted-foreground">
-                {visibleItems.length} designs
-              </p>
-              <p className="text-sm text-muted-foreground">
-                {activeFilter === "All" ? "Showing all themes" : activeFilter}
-              </p>
+            <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
+              <p className="text-sm text-muted-foreground">Showing 1-{visibleItems.length} of {items.length} designs</p>
+              <label className="flex items-center gap-2 text-sm text-muted-foreground">
+                Sort by
+                <span className="relative">
+                  <select
+                    value={sortOrder}
+                    onChange={(event) => setSortOrder(event.target.value as typeof sortOrder)}
+                    className="appearance-none rounded-lg border border-border bg-card py-2 pl-3 pr-8 text-sm text-foreground"
+                    aria-label="Sort products"
+                  >
+                    <option value="featured">Featured</option>
+                    <option value="price-low">Price: low to high</option>
+                    <option value="price-high">Price: high to low</option>
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-2 top-1/2 size-4 -translate-y-1/2" />
+                </span>
+              </label>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-x-4 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
               {visibleItems.map((item) => (
                 <Link
                   key={item.slug}
                   href={`${productBasePath}/${item.slug}`}
-                  className="group overflow-hidden rounded-2xl border border-border bg-card text-left"
+                  className="group relative overflow-hidden rounded-2xl border border-border bg-card text-left transition-shadow hover:shadow-md"
                 >
-                  <div className="relative aspect-4/5 overflow-hidden">
+                  <div className="relative aspect-square overflow-hidden bg-secondary/30">
+                    <span className="absolute left-3 top-3 z-10 rounded-full bg-primary px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-primary-foreground">
+                      Personalised
+                    </span>
+                    <span className="absolute right-3 top-3 z-10 flex size-8 items-center justify-center rounded-full bg-background/90 text-foreground" aria-hidden="true">
+                      <Heart className="size-4" />
+                    </span>
                     <Image
                       src={item.imageSrc || "/placeholder.jpg"}
                       alt={item.title}
@@ -179,16 +205,16 @@ export function DesignGallery({
                     ) : null}
                   </div>
 
-                  <div className="p-5">
-                    <p className="mb-2 text-xs font-medium uppercase tracking-[0.24em] text-primary">
+                  <div className="p-4">
+                    <p className="mb-1 text-[11px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
                       {item.theme}
                     </p>
-                    <h2 className="font-heading text-xl font-medium text-foreground">{item.title}</h2>
+                    <h2 className="font-heading text-lg font-medium text-foreground">{item.title}</h2>
                     {item.subtitle ? (
                       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.subtitle}</p>
                     ) : null}
-                    <p className="mt-4 text-sm font-medium text-primary">
-                      From £{(item.price ?? 24).toFixed(2)}
+                    <p className="mt-3 text-sm font-medium text-primary">
+                      {formatShopPrice(item.price)}
                     </p>
                   </div>
                 </Link>

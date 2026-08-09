@@ -4,7 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { useState } from "react"
 import { useBasket } from "@/components/basket-provider"
-import type { ShopProduct } from "@/lib/shop-data"
+import { formatShopPrice, getShopPrice, type ShopProduct } from "@/lib/shop-data"
 
 type ProductDetailViewProps = {
   product: ShopProduct
@@ -19,7 +19,7 @@ export function ProductDetailView({ product, backHref, backLabel }: ProductDetai
   const { addItem } = useBasket()
 
   const images = product.images ?? [product.imageSrc ?? "/placeholder.jpg"]
-  const unitPrice = product.price ?? 24
+  const unitPrice = getShopPrice(product.price)
   const totalPrice = unitPrice * quantity
 
   const showPreviousImage = () => {
@@ -86,7 +86,7 @@ export function ProductDetailView({ product, backHref, backLabel }: ProductDetai
             <div className="mt-8 rounded-3xl border border-border bg-card p-6">
               <div className="flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">Price</span>
-                <span className="font-semibold text-foreground">£{totalPrice.toFixed(2)}</span>
+                <span className="font-semibold text-foreground">{formatShopPrice(totalPrice)}</span>
               </div>
               <div className="mt-4 flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">Quantity</span>
