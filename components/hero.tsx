@@ -15,7 +15,7 @@ export function Hero() {
           <div className="mb-6 flex items-center justify-center gap-3 lg:justify-start">
             <span className="h-px w-8 bg-accent" />
             <p className="text-xs font-medium uppercase tracking-[0.35em] text-muted-foreground">
-              sublimation studio
+              precious keepsakes
             </p>
           </div>
 
@@ -29,8 +29,8 @@ export function Hero() {
           </h1>
 
           <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg lg:mx-0">
-            Pressed to perfection, printed to last. Neqshe blends modern sublimation
-            with a homemade touch, so every piece feels personal.
+            Pressed to perfection, printed to last. Neqshe makes sure
+            every memory leaves a beautiful mark.
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">

@@ -49,7 +49,7 @@ export function SiteHeader() {
             render={<Link href="#personalise" />}
             className="hidden rounded-full px-5 sm:inline-flex"
           >
-            Start designing
+            Start shopping
           </Button>
           <Button
             render={<Link href="/favourites" />}
