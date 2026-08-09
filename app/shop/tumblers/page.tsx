@@ -10,6 +10,7 @@ export default function TumblersPage() {
       backHref="/shop"
       items={tumblerProducts}
       productBasePath="/shop/tumblers"
+      showIntro={false}
     />
   )
 }

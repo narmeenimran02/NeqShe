@@ -25,6 +25,7 @@ type DesignGalleryProps = {
   backHref: string
   items: GalleryItem[]
   productBasePath: string
+  showIntro?: boolean
 }
 
 export function DesignGallery({
@@ -34,6 +35,7 @@ export function DesignGallery({
   backHref,
   items,
   productBasePath,
+  showIntro = true,
 }: DesignGalleryProps) {
   const [activeFilter, setActiveFilter] = useState("All")
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
@@ -67,11 +69,13 @@ export function DesignGallery({
           <span className="text-foreground">{title}</span>
         </nav>
 
-        <div className="mb-10 rounded-2xl border border-border bg-secondary/30 px-5 py-8 text-center sm:py-10">
-          <p className="mb-2 text-xs font-medium uppercase tracking-[0.3em] text-accent-foreground/70">{eyebrow}</p>
-          <h1 className="font-heading text-4xl font-medium leading-tight text-foreground sm:text-5xl">{title}</h1>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">{description}</p>
-        </div>
+        {showIntro ? (
+          <div className="mb-10 rounded-2xl border border-border bg-secondary/30 px-5 py-8 text-center sm:py-10">
+            <p className="mb-2 text-xs font-medium uppercase tracking-[0.3em] text-accent-foreground/70">{eyebrow}</p>
+            <h1 className="font-heading text-4xl font-medium leading-tight text-foreground sm:text-5xl">{title}</h1>
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">{description}</p>
+          </div>
+        ) : null}
 
         <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <Link href={backHref} className="text-sm font-medium text-primary hover:underline">

@@ -10,6 +10,7 @@ export default function MugsPage() {
         backHref="/shop"
         items={mugProducts}
         productBasePath="/shop/mugs"
+        showIntro={false}
     />
   )
 }
