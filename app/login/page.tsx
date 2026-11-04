@@ -37,7 +37,7 @@ export default function LoginPage() {
       <section className="w-full max-w-md rounded-xl border border-border bg-card p-8 shadow-sm sm:p-10">
         <div className="mb-8 text-center">
           <p className="font-heading text-4xl text-primary">Neqshe</p>
-          <h1 className="mt-4 text-2xl font-medium tracking-tight">Welcome</h1>
+          <h1 className="mt-4 text-2xl font-medium tracking-tight">Under Construction</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Website under construction.
           </p>
