@@ -1,33 +1,37 @@
-import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server'
 
-export function middleware(req: NextRequest) {
-  const basicAuth = req.headers.get('authorization');
+const username = process.env.BASIC_AUTH_USER ?? 'admin'
+const password = process.env.BASIC_AUTH_PASSWORD ?? 'password123'
 
-  // Fallback to hardcoded values if Vercel ENV vars are not loaded
-  const authUser = process.env.BASIC_AUTH_USER || 'admin';
-  const authPass = process.env.BASIC_AUTH_PASSWORD || 'password123';
+export function middleware(request: NextRequest) {
+  const authorization = request.headers.get('authorization')
+  const [scheme, encodedCredentials] = authorization?.split(/\s+/, 2) ?? []
 
-  if (basicAuth) {
-    const authValue = basicAuth.split(' ')[1];
-    // Decode base64 header
-    const [user, pwd] = atob(authValue).split(':');
+  if (scheme?.toLowerCase() === 'basic' && encodedCredentials) {
+    try {
+      const credentials = atob(encodedCredentials)
+      const separator = credentials.indexOf(':')
 
-    if (user === authUser && pwd === authPass) {
-      return NextResponse.next();
+      if (
+        separator !== -1 &&
+        credentials.slice(0, separator) === username &&
+        credentials.slice(separator + 1) === password
+      ) {
+        return NextResponse.next()
+      }
+    } catch {
+      // Malformed Base64 is treated as invalid credentials.
     }
   }
 
-  // Intercept request and ask browser for authentication
-  return new NextResponse('Auth required.', {
+  return new NextResponse('Authentication required', {
     status: 401,
     headers: {
       'WWW-Authenticate': 'Basic realm="Secure Area"',
     },
-  });
+  })
 }
 
 export const config = {
-  // Matches all routes except static assets, favicons, and next internal files
   matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
-};
+}
