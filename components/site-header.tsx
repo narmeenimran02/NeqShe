@@ -1,8 +1,9 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Heart, ShoppingBag, Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useBasket } from "@/components/basket-provider"
@@ -16,12 +17,35 @@ const NAV = [
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
+  const [heroVisible, setHeroVisible] = useState(true)
+  const pathname = usePathname()
   const { basketCount, favoriteCount } = useBasket()
+  const hideHeaderLogo = pathname === "/" && heroVisible
+
+  useEffect(() => {
+    if (pathname !== "/") return
+
+    const hero = document.getElementById("home-hero")
+    if (!hero) return
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setHeroVisible(entry.intersectionRatio > 0)
+    })
+
+    observer.observe(hero)
+    return () => observer.disconnect()
+  }, [pathname])
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center self-center" aria-label="NeqShe home">
+        <Link
+          href="/"
+          className={`flex items-center self-center transition-opacity ${hideHeaderLogo ? "pointer-events-none opacity-0 duration-200" : "opacity-100 duration-500"}`}
+          aria-label="NeqShe home"
+          aria-hidden={hideHeaderLogo}
+          tabIndex={hideHeaderLogo ? -1 : undefined}
+        >
           <Image
             src="/neqshe-logo.png"
             alt="NeqShe"

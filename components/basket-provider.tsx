@@ -43,6 +43,8 @@ export function BasketProvider({ children }: { children: React.ReactNode }) {
     const storedFavorites = window.localStorage.getItem("neqshe-favourites")
     if (storedFavorites) {
       try {
+        // Load persisted client state after mount to keep server and client renders consistent.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setFavoriteItems(JSON.parse(storedFavorites) as FavoriteItem[])
       } catch {
         window.localStorage.removeItem("neqshe-favourites")

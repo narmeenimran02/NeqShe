@@ -20,13 +20,13 @@ const collections = [
     hoverImageSrc: "/shop/mugs-hover.jpg",
   },
   {
-    name: "Magnets & Badges",
-    subtitle: "Tiny treasures",
+    name: "Bottles",
+    subtitle: "Made personal",
     description:
-      "Personalised keepsakes for bags, lockers, gifts, and everyday memories.",
-    href: "/shop/magnets-badges",
-    imageSrc: "/shop/magnets-badges.jpg",
-    hoverImageSrc: "/shop/magnets-badges-hover.jpg",
+      "Reusable bottles with personal designs made for everyday adventures.",
+    href: "/shop/bottles",
+    imageSrc: "/products/pink.png",
+    hoverImageSrc: "/products/pink-hover.png",
   },
 ]
 

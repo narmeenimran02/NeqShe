@@ -64,14 +64,14 @@ export function ShopPageShell({
                             src={item.imageSrc}
                             alt={item.name}
                             fill
-                            className="object-cover transition-opacity duration-300 group-hover:opacity-0"
+                            className={`${item.name === "Bottles" ? "object-contain p-1" : "object-cover"} transition-opacity duration-300 group-hover:opacity-0`}
                           />
                           {item.hoverImageSrc ? (
                             <Image
                               src={item.hoverImageSrc}
                               alt={`${item.name} preview`}
                               fill
-                              className="object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                              className={`${item.name === "Bottles" ? "object-contain p-4" : "object-cover"} opacity-0 transition-opacity duration-300 group-hover:opacity-100`}
                             />
                           ) : null}
                         </>

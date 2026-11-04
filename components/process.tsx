@@ -2,17 +2,17 @@ const STEPS = [
   {
     n: "01",
     title: "Pick your product",
-    body: "Choose your size and finish — matte black, sage, or cream. Each one is built to keep drinks cold for hours.",
+    body: "Choose your size and finish. Each one is built to keep drinks cold or hot for hours.",
   },
   {
     n: "02",
     title: "Make it yours",
-    body: "Add a name, a date, your own artwork, or pick from our hand-drawn designs. Preview it before you commit.",
+    body: "Pick one of our unique and vivid pre-made designs.",
   },
   {
     n: "03",
     title: "We press it by hand",
-    body: "Your design is sublimated into the surface — never a sticker. Heat-pressed in small batches in our supervision.",
+    body: "Your design is sublimated into the surface — never a sticker.",
   },
   {
     n: "04",

@@ -19,7 +19,7 @@ const cormorant = Cormorant_Garamond({
 export const metadata: Metadata = {
   title: 'Neqshe — Personalised products',
   description:
-    'Neqshe creates personalised, sublimation-printed products — modern craft with a homemade soul. Design yours today.',
+    'Neqshe creates personalised, sublimation-printed products — modern craft with a homemade soul. Get yours today.',
   generator: 'v0.app',
   icons: {
     icon: [

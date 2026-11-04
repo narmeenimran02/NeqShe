@@ -8,8 +8,7 @@ const COLS = [
     links: [
       { label: "Tumblers", href: "/shop/tumblers" },
       { label: "Mugs", href: "/shop/mugs" },
-      { label: "Badges", href: "/shop/magnets-badges" },
-      { label: "Magnets", href: "/shop/magnets-badges" },
+      { label: "Bottles", href: "/shop/bottles" },
     ],
   },
   {

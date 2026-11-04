@@ -193,7 +193,7 @@ export function DesignGallery({
                       alt={item.title}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                      className="object-cover transition-opacity duration-300 group-hover:opacity-0"
+                      className={`${item.imageSrc === "/products/pink.png" ? "object-contain p-1" : item.theme === "Bottles" ? "object-contain p-4" : "object-cover"} transition-opacity duration-300 group-hover:opacity-0`}
                     />
                     {item.previewSrc ? (
                       <Image
@@ -201,7 +201,7 @@ export function DesignGallery({
                         alt={`${item.title} preview`}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                        className="object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                        className={`${item.theme === "Bottles" ? "object-contain p-4" : "object-cover"} opacity-0 transition-opacity duration-300 group-hover:opacity-100`}
                       />
                     ) : null}
                   </div>

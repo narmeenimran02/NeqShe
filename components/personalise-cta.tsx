@@ -10,11 +10,10 @@ export function PersonaliseCta() {
           Make it yours
         </p>
         <h2 className="mx-auto max-w-3xl text-balance font-heading text-4xl font-medium leading-tight sm:text-6xl">
-          Your idea, your art, your product
+          Your idea - your product
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-pretty leading-relaxed text-primary-foreground/80">
-          Upload a design or start from a template. We&apos;ll send a proof
-          before we press it — so it&apos;s exactly right.
+          Choose one of our designs from a template. We&apos;ll heat press it to perfection — so it&apos;s exactly right.
         </p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button

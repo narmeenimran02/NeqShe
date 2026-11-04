@@ -17,11 +17,11 @@ export function Story() {
             Our story
           </p>
           <h2 className="text-balance font-heading text-4xl font-medium leading-tight text-foreground sm:text-5xl">
-            Your product - your idea, the way it should be.
+            Your product - the way it should be.
           </h2>
           <p className="mt-6 text-base leading-relaxed text-muted-foreground">
             Neqshe makes sure each and every product of yours is personalised and sublimated to perfection. We press every product ourselves — no
-            shortcuts. Just careful work and designs we'd be proud to carry.
+            shortcuts. Just careful work and designs we&apos;d be proud to carry.
           </p>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
             Sublimation lets us fuse your design right into the surface, so it

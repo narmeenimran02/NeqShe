@@ -4,24 +4,24 @@ import { Button } from "@/components/ui/button"
 
 const PRODUCTS = [
   {
-    name: "Arabic calligraphy",
-    desc: "Beautifully intricate, in green",
+    name: "Floral bottle",
+    desc: "A vivid design for everyday use",
     price: "£28",
-    img: "/products/bottle-floral.png",
-    tag: "calligraphy",
+    img: "/products/pink.png",
+    tag: "Floral",
   },
   {
-    name: "The Namesake",
-    desc: "Your name in serif, matte black",
+    name: "Personalised bottle",
+    desc: "Make it yours with a name",
     price: "£30",
-    img: "/products/bottle-name.png",
+    img: "/products/pink.png",
     tag: "Personalised",
   },
   {
-    name: "The Clay",
-    desc: "Abstract shapes, sage green",
+    name: "Abstract bottle",
+    desc: "A soft, modern pattern",
     price: "£28",
-    img: "/products/bottle-abstract.png",
+    img: "/products/pink.png",
     tag: "New",
   },
 ]
@@ -63,7 +63,7 @@ export function ProductGrid() {
                   alt={p.name}
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className={`object-contain ${p.img === "/products/pink.png" ? "p-1" : "p-4"} transition-transform duration-500 group-hover:scale-105`}
                 />
               </div>
               <div className="flex items-center justify-between gap-4 p-5">
