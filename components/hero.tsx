@@ -8,10 +8,6 @@ import { Button } from "@/components/ui/button"
 
 const BANNERS = [
   {
-    src: "/homepage-banner.jpg",
-    alt: "Customised tumblers with your name and favorite design",
-  },
-  {
     src: "/tumbler-banner.jpg",
     alt: "Customised tumblers with your favourite design",
   },
