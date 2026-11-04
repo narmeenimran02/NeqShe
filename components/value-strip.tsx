@@ -1,23 +1,23 @@
-import { Sparkles, Droplets, Hand, Leaf } from "lucide-react"
+import { BadgeCheck, HandHeart, PackageCheck, Sparkles } from "lucide-react"
 
 const ITEMS = [
-  { icon: Hand, label: "Pressed by hand" },
-  { icon: Sparkles, label: "Fade-proof prints" },
-  { icon: Droplets, label: "Insulated & leak-free" },
-  { icon: Leaf, label: "Small-batch made" },
+  { icon: HandHeart, label: "Made with care" },
+  { icon: Sparkles, label: "Personal designs" },
+  { icon: BadgeCheck, label: "Quality checked" },
+  { icon: PackageCheck, label: "Carefully packaged" },
 ]
 
 export function ValueStrip() {
   return (
-    <section className="border-y border-border bg-secondary/60">
+    <section aria-label="Why shop with Neqshe" className="border-y border-border bg-card">
       <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-border/70 sm:grid-cols-4 sm:divide-y-0">
         {ITEMS.map(({ icon: Icon, label }) => (
           <div
             key={label}
-            className="flex items-center justify-center gap-3 px-4 py-5 text-center"
+            className="flex items-center justify-center gap-3 px-3 py-5 text-center sm:px-4 sm:py-6"
           >
-            <Icon className="size-5 shrink-0 text-primary" />
-            <span className="text-sm font-medium tracking-wide text-foreground/85">
+            <Icon aria-hidden="true" className="size-5 shrink-0 text-primary" />
+            <span className="text-xs font-medium text-foreground/85 sm:text-sm">
               {label}
             </span>
           </div>

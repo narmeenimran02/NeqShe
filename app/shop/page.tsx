@@ -1,4 +1,5 @@
 import { ShopPageShell } from "@/components/shop-page-shell"
+import { ShopSearchResults } from "@/components/shop-search-results"
 
 const collections = [
   {
@@ -30,7 +31,17 @@ const collections = [
   },
 ]
 
-export default function ShopPage() {
+export default async function ShopPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ q?: string }>
+}) {
+  const { q } = await searchParams
+
+  if (q?.trim()) {
+    return <ShopSearchResults query={q.trim()} />
+  }
+
   return (
     <ShopPageShell
       title="Shop personalised pieces"

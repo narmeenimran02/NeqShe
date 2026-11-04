@@ -1,83 +1,76 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
+import { ArrowRight } from "lucide-react"
+import { bottleProducts, formatShopPrice } from "@/lib/shop-data"
 
-const PRODUCTS = [
-  {
-    name: "Floral bottle",
-    desc: "A vivid design for everyday use",
-    price: "£28",
-    img: "/products/pink.png",
-    tag: "Floral",
-  },
-  {
-    name: "Personalised bottle",
-    desc: "Make it yours with a name",
-    price: "£30",
-    img: "/products/pink.png",
-    tag: "Personalised",
-  },
-  {
-    name: "Abstract bottle",
-    desc: "A soft, modern pattern",
-    price: "£28",
-    img: "/products/pink.png",
-    tag: "New",
-  },
-]
+const LABELS = ["Floral", "Personalised", "Abstract"]
 
 export function ProductGrid() {
   return (
-    <section id="shop" className="bg-secondary/40">
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-xl">
-            <p className="mb-3 text-xs font-medium uppercase tracking-[0.3em] text-accent-foreground/70">
-              Shop the collection
+    <section id="shop" className="bg-background">
+      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
+        <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
+          <div>
+            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+              Selected for you
             </p>
-            <h2 className="text-balance font-heading text-4xl font-medium leading-tight text-foreground sm:text-5xl">
-              Designs to start from, or make your own
+            <h2 className="font-heading text-4xl font-medium leading-tight text-foreground sm:text-5xl">
+              Featured favourites
             </h2>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
+              A few customer favourites to get you started. Find your design, or personalise one just for you.
+            </p>
           </div>
-          <Button
-            render={<Link href="#personalise" />}
-            variant="outline"
-            className="rounded-full border-foreground/20"
-          >
-            Personalise instead
-          </Button>
+          <Link href="/shop" className="inline-flex items-center gap-2 pb-1 text-sm font-semibold text-primary transition-colors hover:text-primary/75">
+            Explore all collections
+            <ArrowRight aria-hidden="true" className="size-4" />
+          </Link>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {PRODUCTS.map((p) => (
-            <article
-              key={p.name}
-              className="group overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-lg"
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {bottleProducts.map((product, index) => (
+            <Link
+              key={product.slug}
+              href={`/shop/bottles/${product.slug}`}
+              className="group overflow-hidden rounded-lg border border-border bg-card transition-shadow hover:shadow-lg hover:shadow-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <div className="relative aspect-4/5 overflow-hidden bg-background">
-                <span className="absolute left-4 top-4 z-10 rounded-full bg-primary px-3 py-1 text-xs font-medium tracking-wide text-primary-foreground">
-                  {p.tag}
-                </span>
-                <Image
-                  src={p.img || "/placeholder.svg"}
-                  alt={p.name}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className={`object-contain ${p.img === "/products/pink.png" ? "p-1" : "p-4"} transition-transform duration-500 group-hover:scale-105`}
-                />
-              </div>
-              <div className="flex items-center justify-between gap-4 p-5">
-                <div>
-                  <h3 className="font-heading text-xl font-medium text-foreground">
-                    {p.name}
-                  </h3>
-                  <p className="text-sm text-muted-foreground">{p.desc}</p>
+              <article>
+                <div className="relative aspect-[4/4.2] overflow-hidden bg-secondary/30">
+                  <span className="absolute left-4 top-4 z-10 rounded-sm bg-background/95 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-foreground">
+                    {LABELS[index] ?? "Featured"}
+                  </span>
+                  {product.imageSrc && (
+                    <Image
+                      src={product.imageSrc}
+                      alt={product.title}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-contain p-4 transition-transform duration-500 group-hover:scale-105"
+                    />
+                  )}
+                  {product.previewSrc && (
+                    <Image
+                      src={product.previewSrc}
+                      alt=""
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-contain p-4 opacity-0 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100"
+                    />
+                  )}
                 </div>
-                <span className="font-heading text-xl font-medium text-primary">
-                  {p.price}
-                </span>
-              </div>
-            </article>
+                <div className="flex items-start justify-between gap-4 p-5">
+                  <div>
+                    <h3 className="font-medium text-foreground transition-colors group-hover:text-primary">
+                      {product.title}
+                    </h3>
+                    <p className="mt-1 text-sm text-muted-foreground">{product.subtitle}</p>
+                  </div>
+                  <span className="shrink-0 text-sm font-semibold text-foreground">
+                    {formatShopPrice(product.price)}
+                  </span>
+                </div>
+              </article>
+            </Link>
           ))}
         </div>
       </div>

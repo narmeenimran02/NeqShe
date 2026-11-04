@@ -12,9 +12,9 @@ export default function HomePage() {
       <main>
         <Hero />
         <ValueStrip />
+        <ProductGrid />
         <WelcomeSection />
         <Process />
-        <ProductGrid />
         <PersonaliseCta />
       </main>
       <SiteFooter />
