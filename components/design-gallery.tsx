@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { ChevronDown, Heart, SlidersHorizontal, X } from "lucide-react"
+import { ChevronDown, Heart } from "lucide-react"
 import { useMemo, useState } from "react"
 import { useBasket, type FavoriteItem } from "@/components/basket-provider"
 import { SiteFooter } from "@/components/site-footer"
@@ -37,28 +37,16 @@ export function DesignGallery({
   productBasePath,
   showIntro = true,
 }: DesignGalleryProps) {
-  const [activeFilter, setActiveFilter] = useState("All")
-  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false)
   const [sortOrder, setSortOrder] = useState<"featured" | "price-low" | "price-high">("featured")
 
   const { basketCount, isFavorite, toggleFavorite } = useBasket()
 
-  const filters = useMemo<string[]>(() => {
-    const uniqueFilters = new Set(items.map((item: GalleryItem) => item.theme))
-    return ["All", ...Array.from(uniqueFilters)]
-  }, [items])
-
   const visibleItems = useMemo(() => {
-    const filtered = activeFilter === "All" ? [...items] : items.filter((item) => item.theme === activeFilter)
-    if (sortOrder === "price-low") return filtered.sort((a, b) => getShopPrice(a.price) - getShopPrice(b.price))
-    if (sortOrder === "price-high") return filtered.sort((a, b) => getShopPrice(b.price) - getShopPrice(a.price))
-    return filtered
-  }, [activeFilter, items, sortOrder])
-
-  const handleFilterChange = (filter: string) => {
-    setActiveFilter(filter)
-    setMobileFiltersOpen(false)
-  }
+    const sortedItems = [...items]
+    if (sortOrder === "price-low") return sortedItems.sort((a, b) => getShopPrice(a.price) - getShopPrice(b.price))
+    if (sortOrder === "price-high") return sortedItems.sort((a, b) => getShopPrice(b.price) - getShopPrice(a.price))
+    return sortedItems
+  }, [items, sortOrder])
 
   return (
     <div className="min-h-dvh bg-background">
@@ -89,74 +77,7 @@ export function DesignGallery({
           </Link>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[220px_minmax(0,1fr)]">
-          <div className="lg:block">
-            <div className="mb-4 flex items-center justify-between rounded-2xl border border-border bg-card p-4 lg:hidden">
-              <p className="text-xs font-medium uppercase tracking-[0.3em] text-accent-foreground/70">
-                Filter themes
-              </p>
-              <button
-                type="button"
-                onClick={() => setMobileFiltersOpen((open) => !open)}
-                className="flex items-center gap-2 rounded-full border border-border px-3 py-2 text-sm text-foreground"
-              >
-                {mobileFiltersOpen ? <X className="size-4" /> : <SlidersHorizontal className="size-4" />}
-                {mobileFiltersOpen ? "Close" : "Menu"}
-              </button>
-            </div>
-
-            <aside className="hidden rounded-2xl border border-border bg-card p-6 lg:block">
-              <p className="mb-4 text-sm font-semibold text-foreground">Filter options</p>
-              <p className="mb-3 text-xs font-medium uppercase tracking-[0.24em] text-muted-foreground">
-                By category
-              </p>
-              <div className="flex flex-wrap gap-2 lg:flex-col lg:items-start">
-                {filters.map((filter) => {
-                  const isActive = filter === activeFilter
-
-                  return (
-                    <button
-                      key={filter}
-                      type="button"
-                      onClick={() => handleFilterChange(filter)}
-                      className={`border-0 bg-transparent px-0 py-2 text-left text-sm transition-colors ${
-                        isActive ? "font-medium text-primary" : "text-foreground/80 hover:text-primary"
-                      }`}
-                    >
-                      {filter}
-                    </button>
-                  )
-                })}
-              </div>
-            </aside>
-
-            {mobileFiltersOpen ? (
-              <div className="rounded-2xl border border-border bg-card p-4 lg:hidden">
-                <div className="flex flex-wrap gap-2">
-                  {filters.map((filter) => {
-                    const isActive = filter === activeFilter
-
-                    return (
-                      <button
-                        key={filter}
-                        type="button"
-                        onClick={() => handleFilterChange(filter)}
-                        className={`rounded-full border px-3 py-2 text-sm transition-colors ${
-                          isActive
-                            ? "border-primary bg-primary text-primary-foreground"
-                            : "border-border text-foreground/80 hover:border-primary hover:text-primary"
-                        }`}
-                      >
-                        {filter}
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-            ) : null}
-          </div>
-
-          <div>
+        <div>
             <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-4">
               <p className="text-sm text-muted-foreground">Showing 1-{visibleItems.length} of {items.length} designs</p>
               <label className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -242,7 +163,6 @@ export function DesignGallery({
                 </article>
               ))}
             </div>
-          </div>
         </div>
       </main>
 

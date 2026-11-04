@@ -3,8 +3,7 @@
 import { useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
-import { ChevronDown, Heart, Menu, Search, ShoppingBag, UserRound, X } from "lucide-react"
+import { ChevronDown, Heart, Menu, ShoppingBag, X } from "lucide-react"
 import { useBasket } from "@/components/basket-provider"
 
 const CATEGORIES = [
@@ -24,17 +23,6 @@ const MORE_LINKS = [
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false)
   const { basketCount, favoriteCount } = useBasket()
-  const router = useRouter()
-
-  function handleSearch(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const formData = new FormData(event.currentTarget)
-    const query = String(formData.get("q") ?? "").trim()
-
-    if (query) {
-      router.push(`/shop?q=${encodeURIComponent(query)}`)
-    }
-  }
 
   function closeMenu() {
     setMenuOpen(false)
@@ -42,7 +30,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 shadow-sm shadow-foreground/[0.03] backdrop-blur-md">
-      <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 px-4 py-3 sm:px-6 lg:grid-cols-[minmax(150px,1fr)_minmax(280px,2fr)_minmax(245px,1fr)] lg:gap-8 lg:px-8">
+      <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto] items-center gap-x-4 gap-y-3 px-4 py-3 sm:px-6 lg:gap-8 lg:px-8">
         <div className="flex items-center justify-between lg:justify-start">
           <Link href="/" aria-label="NeqShe home" className="shrink-0">
             <Image
@@ -51,7 +39,7 @@ export function SiteHeader() {
               width={420}
               height={150}
               priority
-              className="h-11 w-auto object-contain"
+              className="h-24 w-auto object-contain sm:h-28"
             />
           </Link>
           <button
@@ -66,30 +54,7 @@ export function SiteHeader() {
           </button>
         </div>
 
-        <form action="/shop" method="get" onSubmit={handleSearch} role="search" className="col-span-2 row-start-2 lg:col-span-1 lg:col-start-2 lg:row-start-1">
-          <label htmlFor="site-search" className="sr-only">
-            Search products
-          </label>
-          <div className="flex h-11 items-center gap-3 rounded-md border border-border bg-card px-3 transition-colors focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/15">
-            <Search aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
-            <input
-              id="site-search"
-              type="search"
-              name="q"
-              placeholder="Search personalised products..."
-              className="h-full min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
-            />
-            <button type="submit" className="hidden text-sm font-medium text-primary hover:underline sm:block">
-              Search
-            </button>
-          </div>
-        </form>
-
-        <nav aria-label="Account and shopping" className="hidden items-center justify-end gap-5 lg:flex">
-          <Link href="/login" className="inline-flex items-center gap-2 text-sm text-foreground/80 transition-colors hover:text-primary">
-            <UserRound aria-hidden="true" className="size-4" />
-            Account
-          </Link>
+        <nav aria-label="Shopping" className="hidden items-center justify-end gap-5 lg:flex">
           <Link href="/favourites" className="relative inline-flex items-center gap-2 text-sm text-foreground/80 transition-colors hover:text-primary">
             <Heart aria-hidden="true" className="size-4" />
             Wishlist
@@ -110,7 +75,7 @@ export function SiteHeader() {
           </Link>
         </nav>
 
-        <nav aria-label="Product categories" className="col-span-2 hidden items-center gap-8 border-t border-border/70 pt-3 lg:col-span-3 lg:flex">
+        <nav aria-label="Product categories" className="col-span-2 hidden items-center gap-8 border-t border-border/70 pt-3 lg:flex">
           <div className="group relative">
             <Link href="/shop" className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground transition-colors hover:text-primary">
               Shop by category
@@ -150,7 +115,6 @@ export function SiteHeader() {
             </ul>
             <div className="my-3 border-t border-border" />
             <ul className="grid grid-cols-2 gap-1">
-              <li><Link href="/login" onClick={closeMenu} className="block rounded-md px-3 py-2.5 text-sm hover:bg-secondary">Account</Link></li>
               <li><Link href="/basket" onClick={closeMenu} className="block rounded-md px-3 py-2.5 text-sm hover:bg-secondary">Cart ({basketCount})</Link></li>
               <li><Link href="/favourites" onClick={closeMenu} className="block rounded-md px-3 py-2.5 text-sm hover:bg-secondary">Wishlist ({favoriteCount})</Link></li>
               {MORE_LINKS.map((item) => (

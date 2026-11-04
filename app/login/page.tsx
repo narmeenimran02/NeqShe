@@ -39,7 +39,7 @@ export default function LoginPage() {
           <p className="font-heading text-4xl text-primary">Neqshe</p>
           <h1 className="mt-4 text-2xl font-medium tracking-tight">Welcome</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Enter the password to continue.
+            Website under construction.
           </p>
         </div>
 
