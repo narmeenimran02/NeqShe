@@ -42,9 +42,9 @@ export function Hero() {
 
   return (
     <section id="home-hero" className="bg-[#f7f5ee]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="w-full">
         <div
-          className="relative aspect-[1772/584] w-full overflow-hidden"
+          className="relative aspect-[1772/566] w-full overflow-hidden"
           aria-roledescription="carousel"
           aria-label="Featured collections"
         >
@@ -55,9 +55,9 @@ export function Hero() {
               alt={activeBanner === index ? item.alt : ""}
               fill
               priority={index === 0}
-              sizes="(max-width: 1280px) calc(100vw - 2rem), 1280px"
+              sizes="100vw"
               aria-hidden={activeBanner !== index}
-              className={`object-cover transition-opacity duration-1000 ease-in-out ${
+              className={`object-contain transition-opacity duration-1000 ease-in-out ${
                 activeBanner === index ? "opacity-100" : "opacity-0"
               }`}
             />

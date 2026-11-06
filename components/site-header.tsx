@@ -37,7 +37,7 @@ export function SiteHeader() {
               width={420}
               height={150}
               priority
-              className="h-16 w-auto object-contain sm:h-20"
+              className="h-16 w-auto scale-125 object-contain sm:h-20"
             />
           </Link>
 
@@ -90,7 +90,7 @@ export function SiteHeader() {
       </header>
 
       <nav aria-label="Product categories" className="border-b border-border bg-background">
-        <div className="mx-auto flex max-w-7xl items-center justify-center gap-8 overflow-x-auto px-4 py-3 sm:gap-12 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-center gap-8 overflow-x-auto px-4 pt-3 pb-0 sm:gap-12 sm:px-6 lg:px-8">
           {CATEGORIES.map((item) => (
             <Link key={item.href} href={item.href} className="whitespace-nowrap text-sm font-medium text-foreground/80 transition-colors hover:text-primary">
               {item.label}
