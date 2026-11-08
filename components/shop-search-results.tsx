@@ -58,7 +58,7 @@ export function ShopSearchResults({ query }: { query: string }) {
               <article>
                 <div className="relative aspect-[4/4.2] overflow-hidden bg-secondary/30">
                   {product.imageSrc && (
-                    <Image
+                    <Image  
                       src={product.imageSrc}
                       alt={product.title}
                       fill

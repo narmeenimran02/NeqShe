@@ -31,8 +31,6 @@ const featuredProducts: TrendingProduct[] = [
   },
 ]
 
-const placeholderImages = featuredProducts.map((product) => product.imageSrc)
-
 const secondRowProducts: TrendingProduct[] = [
   {
     slug: "be-your-own-hero-tumbler",
@@ -60,11 +58,21 @@ const secondRowProducts: TrendingProduct[] = [
 const trendingProducts: TrendingProduct[] = [
   ...featuredProducts,
   ...secondRowProducts,
-  ...Array.from({ length: 3 }, (_, index) => ({
-    slug: `coming-soon-${index + 1}`,
-    title: "New product",
-    imageSrc: placeholderImages[index % placeholderImages.length],
-  })),
+  {
+    slug: "strong-enough-bottle",
+    title: "Strong Enough Bottle",
+    imageSrc: "/products/trending/strong-enough-bottle.jpg",
+  },
+  {
+    slug: "personalised-initial-tumbler",
+    title: "Personalised Initial Tumbler",
+    imageSrc: "/products/trending/personalised-initial-tumbler.jpg",
+  },
+  {
+    slug: "personalised-kids-bottle",
+    title: "Personalised Kids Bottle",
+    imageSrc: "/products/trending/personalised-kids-bottle.jpg",
+  },
 ]
 
 export function ProductGrid() {
