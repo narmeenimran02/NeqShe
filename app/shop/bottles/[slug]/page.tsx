@@ -15,7 +15,7 @@ export default async function BottleProductPage({ params }: Props) {
   const product = bottleProducts.find((item) => item.slug === slug)
 
   if (!product) {
-    return <p className="mx-auto min-h-dvh max-w-6xl px-4 py-16 text-sm text-muted-foreground">Product not found.</p>
+    return <p className="mx-auto min-h-dvh max-w-screen-2xl px-4 py-16 text-sm text-muted-foreground sm:px-5 lg:px-6">Product not found.</p>
   }
 
   return (

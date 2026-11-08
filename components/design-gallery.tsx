@@ -50,7 +50,7 @@ export function DesignGallery({
 
   return (
     <div className="min-h-dvh bg-background">
-      <main className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-16">
+      <main className="mx-auto max-w-screen-2xl px-4 py-10 sm:px-5 lg:px-6 lg:py-16">
         <nav className="mb-10 text-xs text-muted-foreground" aria-label="Breadcrumb">
           <Link href={backHref} className="hover:text-primary">Home</Link>
           <span className="mx-2">/</span>

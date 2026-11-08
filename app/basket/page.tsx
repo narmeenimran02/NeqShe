@@ -9,7 +9,7 @@ export default function BasketPage() {
 
   return (
     <div className="min-h-dvh bg-background">
-      <main className="mx-auto flex min-h-[calc(100dvh-8rem)] max-w-6xl flex-col px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <main className="mx-auto flex min-h-[calc(100dvh-8rem)] max-w-screen-2xl flex-col px-4 py-16 sm:px-5 lg:px-6 lg:py-24">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.24em] text-primary">Your basket</p>

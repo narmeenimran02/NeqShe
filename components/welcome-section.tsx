@@ -1,6 +1,6 @@
 export function WelcomeSection() {
   return (
-    <section id="welcome" className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+    <section id="welcome" className="mx-auto max-w-screen-2xl px-4 py-16 sm:px-5 lg:px-6 lg:py-20">
       <div className="mb-8 max-w-2xl">
         <p className="mb-3 text-xs font-medium uppercase tracking-[0.3em] text-accent-foreground/70">
           Welcome

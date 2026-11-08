@@ -1,77 +1,126 @@
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
-import { bottleProducts, formatShopPrice } from "@/lib/shop-data"
+import { bottleProducts, formatShopPrice, mugProducts, tumblerProducts } from "@/lib/shop-data"
 
-const LABELS = ["Floral", "Personalised", "Abstract"]
+type TrendingProduct = {
+  slug: string
+  title: string
+  imageSrc?: string
+  href?: string
+  price?: number | string
+}
+
+const featuredProducts: TrendingProduct[] = [
+  {
+    ...tumblerProducts[0],
+    title: "Be You Tiful Tumbler",
+    imageSrc: "/products/trending/be-you-tumbler.jpg",
+    href: "/shop/tumblers",
+  },
+  {
+    ...mugProducts[0],
+    title: "Coffee Makes Everything Better Mug",
+    imageSrc: "/products/trending/coffee-mug.jpg",
+    href: "/shop/mugs",
+  },
+  {
+    ...bottleProducts[1],
+    title: "Personalised Name Bottle",
+    imageSrc: "/products/trending/personalised-bottle.jpg",
+    href: "/shop/bottles",
+  },
+]
+
+const placeholderImages = featuredProducts.map((product) => product.imageSrc)
+
+const secondRowProducts: TrendingProduct[] = [
+  {
+    slug: "be-your-own-hero-tumbler",
+    title: "Be Your Own Hero Tumbler",
+    imageSrc: "/products/trending/be-your-own-hero-tumbler.jpg",
+    href: "/shop/tumblers",
+    price: 28,
+  },
+  {
+    slug: "take-time-for-yourself-tumbler",
+    title: "Take Time for Yourself Tumbler",
+    imageSrc: "/products/trending/take-time-for-yourself-tumbler.jpg",
+    href: "/shop/tumblers",
+    price: 28,
+  },
+  {
+    slug: "run-your-race-bottle",
+    title: "Run Your Race Bottle",
+    imageSrc: "/products/trending/run-your-race-bottle.jpg",
+    href: "/shop/bottles",
+    price: 28,
+  },
+]
+
+const trendingProducts: TrendingProduct[] = [
+  ...featuredProducts,
+  ...secondRowProducts,
+  ...Array.from({ length: 3 }, (_, index) => ({
+    slug: `coming-soon-${index + 1}`,
+    title: "New product",
+    imageSrc: placeholderImages[index % placeholderImages.length],
+  })),
+]
 
 export function ProductGrid() {
   return (
-    <section id="shop" className="bg-background">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-        <div className="mb-9 flex flex-wrap items-end justify-between gap-5">
-          <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-              Selected for you
-            </p>
-            <h2 className="font-heading text-4xl font-medium leading-tight text-foreground sm:text-5xl">
-              Featured favourites
-            </h2>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
-              A few customer favourites to get you started. Find your design, or personalise one just for you.
-            </p>
-          </div>
-          <Link href="/shop" className="inline-flex items-center gap-2 pb-1 text-sm font-semibold text-primary transition-colors hover:text-primary/75">
-            Explore all collections
-            <ArrowRight aria-hidden="true" className="size-4" />
-          </Link>
-        </div>
+    <section id="shop" className="border-t border-border/60 bg-secondary/20">
+      <div className="mx-auto max-w-screen-2xl px-4 pt-8 pb-14 sm:px-5 sm:pt-8 sm:pb-16 lg:px-6 lg:pt-8 lg:pb-20">
+        <h2 className="mb-8 text-center font-heading text-4xl font-medium leading-tight text-foreground sm:mb-10 sm:text-5xl">
+          Trending Products
+        </h2>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {bottleProducts.map((product, index) => (
-            <Link
-              key={product.slug}
-              href={`/shop/bottles/${product.slug}`}
-              className="group overflow-hidden rounded-lg border border-border bg-card transition-shadow hover:shadow-lg hover:shadow-foreground/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
+        <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-3 lg:gap-x-8">
+          {trendingProducts.map((product) => {
+            const card = (
               <article>
-                <div className="relative aspect-[4/4.2] overflow-hidden bg-secondary/30">
-                  <span className="absolute left-4 top-4 z-10 rounded-sm bg-background/95 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-foreground">
-                    {LABELS[index] ?? "Featured"}
-                  </span>
-                  {product.imageSrc && (
+                <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-card">
+                  {product.imageSrc ? (
                     <Image
                       src={product.imageSrc}
                       alt={product.title}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-contain p-4 transition-transform duration-500 group-hover:scale-105"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                  )}
-                  {product.previewSrc && (
-                    <Image
-                      src={product.previewSrc}
-                      alt=""
-                      fill
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                      className="object-contain p-4 opacity-0 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100"
-                    />
+                  ) : (
+                    <span className="absolute inset-0 flex items-center justify-center font-heading text-lg text-muted-foreground/70">
+                      Image coming soon
+                    </span>
                   )}
                 </div>
-                <div className="flex items-start justify-between gap-4 p-5">
-                  <div>
-                    <h3 className="font-medium text-foreground transition-colors group-hover:text-primary">
-                      {product.title}
-                    </h3>
-                    <p className="mt-1 text-sm text-muted-foreground">{product.subtitle}</p>
-                  </div>
-                  <span className="shrink-0 text-sm font-semibold text-foreground">
-                    {formatShopPrice(product.price)}
-                  </span>
+                <div className="px-2 pt-3">
+                  <h3 className="font-heading text-xl font-medium leading-snug text-foreground underline-offset-4 group-hover:underline sm:text-2xl">
+                    {product.imageSrc ? product.title : "New product"}
+                  </h3>
+                  {product.price !== undefined ? (
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {formatShopPrice(product.price)}
+                    </p>
+                  ) : null}
                 </div>
               </article>
-            </Link>
-          ))}
+            )
+
+            return product.href ? (
+              <Link
+                key={product.slug}
+                href={product.href}
+                className="group text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                {card}
+              </Link>
+            ) : (
+              <div key={product.slug} className="group text-center">
+                {card}
+              </div>
+            )
+          })}
         </div>
       </div>
     </section>

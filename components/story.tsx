@@ -1,6 +1,6 @@
 export function Story() {
   return (
-    <section id="story" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+    <section id="story" className="mx-auto max-w-screen-2xl px-4 py-20 sm:px-5 lg:px-6 lg:py-28">
       <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
         <div className="relative aspect-4/3 overflow-hidden rounded-3xl border border-border">
           <video

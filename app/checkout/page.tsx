@@ -41,7 +41,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="min-h-dvh bg-background">
-      <main className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <main className="mx-auto max-w-screen-2xl px-4 py-16 sm:px-5 lg:px-6 lg:py-24">
         <Link href="/basket" className="text-sm font-medium text-primary hover:underline">
           ← Back to basket
         </Link>

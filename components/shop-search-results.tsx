@@ -32,7 +32,7 @@ export function ShopSearchResults({ query }: { query: string }) {
   )
 
   return (
-    <main className="mx-auto min-h-[60vh] max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <main className="mx-auto min-h-[60vh] max-w-screen-2xl px-4 py-12 sm:px-5 lg:px-6 lg:py-16">
       <Link href="/shop" className="mb-8 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline">
         <ArrowLeft aria-hidden="true" className="size-4" />
         All collections

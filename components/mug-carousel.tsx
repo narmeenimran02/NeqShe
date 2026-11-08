@@ -26,7 +26,7 @@ export function MugCarousel() {
 
   return (
     <div className="w-full bg-gradient-to-b from-muted/30 to-transparent py-12 mb-12">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-screen-2xl px-4 sm:px-5 lg:px-6">
         {/* Carousel Header */}
         <div className="text-center mb-8">
           <p className="text-sm font-medium text-muted-foreground mb-2">Featured Design</p>

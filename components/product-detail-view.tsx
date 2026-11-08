@@ -38,7 +38,7 @@ export function ProductDetailView({ product, backHref, backLabel }: ProductDetai
 
   return (
     <div className="min-h-dvh bg-background">
-      <main className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+      <main className="mx-auto max-w-screen-2xl px-4 py-16 sm:px-5 lg:px-6 lg:py-24">
         <Link href={backHref} className="mb-8 inline-flex text-sm font-medium text-primary hover:underline">
           {backLabel}
         </Link>
@@ -82,6 +82,29 @@ export function ProductDetailView({ product, backHref, backLabel }: ProductDetai
             <p className="text-xs font-medium uppercase tracking-[0.24em] text-primary">{product.theme}</p>
             <h1 className="mt-3 font-heading text-4xl font-medium text-foreground">{product.title}</h1>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{product.description}</p>
+
+            <section
+              aria-labelledby="product-specifications"
+              className="mt-6 rounded-2xl border border-border bg-secondary/30 p-5"
+            >
+              <h2
+                id="product-specifications"
+                className="font-heading text-2xl font-medium text-foreground"
+              >
+                Product specifications
+              </h2>
+              {product.specifications?.length ? (
+                <ul className="mt-2 list-inside list-disc space-y-1 text-sm leading-relaxed text-muted-foreground">
+                  {product.specifications.map((specification) => (
+                    <li key={specification}>{specification}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  Product specifications will be added here.
+                </p>
+              )}
+            </section>
 
             <div className="mt-8 rounded-3xl border border-border bg-card p-6">
               <div className="flex items-center justify-between text-sm">

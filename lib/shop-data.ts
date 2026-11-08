@@ -1,6 +1,7 @@
 export type ShopProduct = {
   slug: string
   title: string
+  catalogLabel: string
   subtitle?: string
   imageSrc?: string
   previewSrc?: string
@@ -8,6 +9,7 @@ export type ShopProduct = {
   price?: number | string
   description?: string
   images?: string[]
+  specifications?: string[]
 }
 
 export function getShopPrice(price?: number | string) {
@@ -23,6 +25,7 @@ export const mugProducts: ShopProduct[] = [
   {
     slug: "fathers-day-mug",
     title: "Father's Day Mug",
+    catalogLabel: "Mug 01",
     subtitle: "Classic and heartfelt.",
     imageSrc: "/shop/mugs.jpg",
     previewSrc: "/shop/mugs-hover.jpg",
@@ -34,6 +37,7 @@ export const mugProducts: ShopProduct[] = [
   {
     slug: "teacher-mug",
     title: "Teacher Mug",
+    catalogLabel: "Mug 02",
     subtitle: "A thoughtful desk favourite.",
     imageSrc: "/shop/mugs.jpg",
     previewSrc: "/shop/mugs-hover.jpg",
@@ -45,6 +49,7 @@ export const mugProducts: ShopProduct[] = [
   {
     slug: "mothers-day-mug",
     title: "Mother's Day Mug",
+    catalogLabel: "Mug 03",
     subtitle: "Soft, warm, and personal.",
     imageSrc: "/shop/mugs.jpg",
     previewSrc: "/shop/mugs-hover.jpg",
@@ -56,6 +61,7 @@ export const mugProducts: ShopProduct[] = [
   {
     slug: "family-mug",
     title: "Family Mug",
+    catalogLabel: "Mug 04",
     subtitle: "Perfect for shared mornings.",
     imageSrc: "/shop/mugs.jpg",
     previewSrc: "/shop/mugs-hover.jpg",
@@ -67,6 +73,7 @@ export const mugProducts: ShopProduct[] = [
   {
     slug: "birthday-mug",
     title: "Birthday Mug",
+    catalogLabel: "Mug 05",
     subtitle: "Bright and celebratory.",
     imageSrc: "/shop/mugs.jpg",
     previewSrc: "/shop/mugs-hover.jpg",
@@ -81,6 +88,7 @@ export const tumblerProducts: ShopProduct[] = [
   {
     slug: "fathers-day-tumbler",
     title: "Father's Day Tumbler",
+    catalogLabel: "Tumbler 01",
     subtitle: "A keepsake that travels beautifully.",
     imageSrc: "/shop/tumblers.jpg",
     previewSrc: "/shop/tumblers-hover.jpg",
@@ -92,6 +100,7 @@ export const tumblerProducts: ShopProduct[] = [
   {
     slug: "teacher-gift-tumbler",
     title: "Teacher Gift Tumbler",
+    catalogLabel: "Tumbler 02",
     subtitle: "Practical, personal, and thoughtful.",
     imageSrc: "/shop/tumblers.jpg",
     previewSrc: "/shop/tumblers-hover.jpg",
@@ -103,6 +112,7 @@ export const tumblerProducts: ShopProduct[] = [
   {
     slug: "mums-keepsake-tumbler",
     title: "Mum's Keepsake Tumbler",
+    catalogLabel: "Tumbler 03",
     subtitle: "Soft details for a timeless gift.",
     imageSrc: "/shop/tumblers.jpg",
     previewSrc: "/shop/tumblers-hover.jpg",
@@ -114,6 +124,7 @@ export const tumblerProducts: ShopProduct[] = [
   {
     slug: "family-tumbler",
     title: "Family Tumbler",
+    catalogLabel: "Tumbler 04",
     subtitle: "Perfect for shared routines and memories.",
     imageSrc: "/shop/tumblers.jpg",
     previewSrc: "/shop/tumblers-hover.jpg",
@@ -125,6 +136,7 @@ export const tumblerProducts: ShopProduct[] = [
   {
     slug: "birthday-tumbler",
     title: "Birthday Tumbler",
+    catalogLabel: "Tumbler 05",
     subtitle: "A bright, celebratory everyday essential.",
     imageSrc: "/shop/tumblers.jpg",
     previewSrc: "/shop/tumblers-hover.jpg",
@@ -139,6 +151,7 @@ export const bottleProducts: ShopProduct[] = [
   {
     slug: "floral-bottle",
     title: "Floral Bottle",
+    catalogLabel: "Bottle 01",
     subtitle: "A vivid design for everyday use.",
     imageSrc: "/products/pink.png",
     previewSrc: "/products/pink-hover.png",
@@ -150,6 +163,7 @@ export const bottleProducts: ShopProduct[] = [
   {
     slug: "personalised-bottle",
     title: "Personalised Bottle",
+    catalogLabel: "Bottle 02",
     subtitle: "Your name, your everyday essential.",
     imageSrc: "/products/pink.png",
     previewSrc: "/products/pink-hover.png",
@@ -161,6 +175,7 @@ export const bottleProducts: ShopProduct[] = [
   {
     slug: "abstract-bottle",
     title: "Abstract Bottle",
+    catalogLabel: "Bottle 03",
     subtitle: "A soft, modern pattern.",
     imageSrc: "/products/pink.png",
     previewSrc: "/products/pink-hover.png",

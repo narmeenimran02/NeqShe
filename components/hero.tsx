@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const BANNERS = [
@@ -32,16 +32,8 @@ export function Hero() {
     return () => window.clearInterval(timer)
   }, [])
 
-  function showPreviousBanner() {
-    setActiveBanner((current) => (current - 1 + BANNERS.length) % BANNERS.length)
-  }
-
-  function showNextBanner() {
-    setActiveBanner((current) => (current + 1) % BANNERS.length)
-  }
-
   return (
-    <section id="home-hero" className="bg-[#f7f5ee]">
+    <section id="home-hero" className="bg-secondary/20">
       <div className="w-full">
         <div
           className="relative aspect-[1772/566] w-full overflow-hidden"
@@ -62,22 +54,6 @@ export function Hero() {
               }`}
             />
           ))}
-          <button
-            type="button"
-            onClick={showPreviousBanner}
-            aria-label="Show previous banner"
-            className="absolute left-2 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-background/85 text-foreground shadow-md transition-colors hover:bg-background sm:left-4 sm:size-11"
-          >
-            <ChevronLeft aria-hidden="true" className="size-5 sm:size-6" />
-          </button>
-          <button
-            type="button"
-            onClick={showNextBanner}
-            aria-label="Show next banner"
-            className="absolute right-2 top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-background/85 text-foreground shadow-md transition-colors hover:bg-background sm:right-4 sm:size-11"
-          >
-            <ChevronRight aria-hidden="true" className="size-5 sm:size-6" />
-          </button>
           <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 sm:bottom-4">
             {BANNERS.map((item, index) => (
               <button
@@ -96,7 +72,7 @@ export function Hero() {
           </div>
         </div>
       </div>
-      <div className="flex flex-wrap items-center justify-center gap-3 px-4 py-6 sm:py-7">
+      <div className="flex flex-wrap items-center justify-center gap-3 px-4 pt-6 pb-8 sm:pt-7 sm:pb-8">
         <Button
           render={<Link href="/shop" />}
           size="lg"
@@ -104,14 +80,6 @@ export function Hero() {
         >
           Shop the collections
           <ArrowRight aria-hidden="true" className="size-4" />
-        </Button>
-        <Button
-          render={<Link href="/#personalise" />}
-          size="lg"
-          variant="outline"
-          className="rounded-full border-foreground/20 bg-transparent px-8"
-        >
-          Make it your own
         </Button>
       </div>
     </section>

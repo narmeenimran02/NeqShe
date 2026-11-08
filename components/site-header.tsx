@@ -6,10 +6,9 @@ import Link from "next/link"
 import { Heart, Menu, ShoppingBag, X } from "lucide-react"
 import { useBasket } from "@/components/basket-provider"
 
-const CATEGORIES = [
-  { label: "Bottles", href: "/shop/bottles" },
-  { label: "Tumblers", href: "/shop/tumblers" },
-  { label: "Mugs", href: "/shop/mugs" },
+const MAIN_LINKS = [
+  { label: "Home", href: "/#home-hero" },
+  { label: "Products", href: "/shop" },
 ]
 
 const MORE_LINKS = [
@@ -29,7 +28,7 @@ export function SiteHeader() {
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-border bg-background/95 shadow-sm shadow-foreground/[0.03] backdrop-blur-md">
-        <div className="mx-auto flex min-h-24 max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6 lg:px-8">
+        <div className="mx-auto flex min-h-24 max-w-screen-2xl items-center justify-between gap-4 px-4 py-2 sm:px-5 lg:px-6">
           <Link href="/" aria-label="NeqShe home" className="shrink-0">
             <Image
               src="/neqshe-logo.png"
@@ -77,8 +76,8 @@ export function SiteHeader() {
         </div>
 
         {menuOpen && (
-          <nav id="mobile-navigation" aria-label="More navigation" className="border-t border-border bg-background px-4 py-3 sm:px-6 lg:hidden">
-            <div className="mx-auto grid max-w-7xl grid-cols-2 gap-1">
+          <nav id="mobile-navigation" aria-label="More navigation" className="border-t border-border bg-background px-2 py-3 sm:px-3 lg:hidden">
+            <div className="mx-auto grid max-w-screen-2xl grid-cols-2 gap-1 px-2 sm:px-0">
               {MORE_LINKS.map((item) => (
                 <Link key={item.href} href={item.href} onClick={closeMenu} className="block rounded-md px-3 py-2.5 text-sm hover:bg-secondary">
                   {item.label}
@@ -89,10 +88,10 @@ export function SiteHeader() {
         )}
       </header>
 
-      <nav aria-label="Product categories" className="border-b border-border bg-background">
-        <div className="mx-auto flex max-w-7xl items-center justify-center gap-8 overflow-x-auto px-4 pt-3 pb-0 sm:gap-12 sm:px-6 lg:px-8">
-          {CATEGORIES.map((item) => (
-            <Link key={item.href} href={item.href} className="whitespace-nowrap text-sm font-medium text-foreground/80 transition-colors hover:text-primary">
+      <nav aria-label="Main navigation" className="border-b border-border bg-background">
+        <div className="mx-auto flex max-w-screen-2xl items-center justify-center gap-8 overflow-x-auto px-4 pt-3 pb-0 sm:gap-12 sm:px-5 lg:px-6">
+          {MAIN_LINKS.map((item) => (
+            <Link key={item.href} href={item.href} className="whitespace-nowrap text-base font-medium text-foreground/80 transition-colors hover:text-primary">
               {item.label}
             </Link>
           ))}
