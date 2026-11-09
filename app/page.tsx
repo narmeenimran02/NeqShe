@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/site-footer"
 
 export default function HomePage() {
   return (
-    <div className="min-h-dvh bg-background">
+    <div id="top" className="min-h-dvh bg-background">
       <main>
         <Hero />
         <ProductGrid />

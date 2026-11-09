@@ -7,7 +7,7 @@ import { Heart, Menu, ShoppingBag, X } from "lucide-react"
 import { useBasket } from "@/components/basket-provider"
 
 const MAIN_LINKS = [
-  { label: "Home", href: "/#home-hero" },
+  { label: "Home", href: "/#top" },
   { label: "Products", href: "/shop" },
 ]
 
@@ -27,7 +27,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-border bg-background/95 shadow-sm shadow-foreground/[0.03] backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-border bg-background/95 shadow-sm shadow-foreground/3 backdrop-blur-md">
         <div className="mx-auto flex min-h-24 max-w-screen-2xl items-center justify-between gap-4 px-4 py-2 sm:px-5 lg:px-6">
           <Link href="/" aria-label="NeqShe home" className="shrink-0">
             <Image

@@ -13,6 +13,19 @@ import {
   tumblerProducts,
 } from "@/lib/shop-data"
 
+const PRODUCT_CATEGORIES = ["Tumblers", "Mugs", "Bottles"] as const
+const PRODUCT_ORDER = [
+  "be-you-tiful-tumbler",
+  "run-your-race-bottle",
+  "personalised-bottle",
+  "strong-enough-bottle",
+  "personalised-initial-tumbler",
+  "personalised-kids-bottle",
+  "be-your-own-hero-tumbler",
+  "take-time-for-yourself-tumbler",
+  "coffee-makes-everything-better-mug",
+]
+
 const PRODUCTS = [
   ...bottleProducts.map((product) => ({
     ...product,
@@ -29,11 +42,9 @@ const PRODUCTS = [
     category: "Mugs",
     href: `/shop/mugs/${product.slug}`,
   })),
-]
+].sort((a, b) => PRODUCT_ORDER.indexOf(a.slug) - PRODUCT_ORDER.indexOf(b.slug))
 
-const CATEGORIES = ["All products", "Tumblers", "Mugs", "Bottles"] as const
-const PRODUCT_CATEGORIES = ["Tumblers", "Mugs", "Bottles"] as const
-type Category = (typeof CATEGORIES)[number]
+type Category = "All products" | (typeof PRODUCT_CATEGORIES)[number]
 type SortOrder = "featured" | "price-low" | "price-high"
 
 export function ShopCatalog() {
@@ -41,7 +52,7 @@ export function ShopCatalog() {
   const [sortOrder, setSortOrder] = useState<SortOrder>("featured")
   const { isFavorite, toggleFavorite } = useBasket()
 
-  const groupedProducts = useMemo(() => {
+  const visibleProducts = useMemo(() => {
     const filteredProducts =
       category === "All products"
         ? [...PRODUCTS]
@@ -58,18 +69,10 @@ export function ShopCatalog() {
       )
     }
 
-    return PRODUCT_CATEGORIES.map((productCategory) => ({
-      category: productCategory,
-      products: sortedProducts.filter(
-        (product) => product.category === productCategory,
-      ),
-    })).filter((group) => group.products.length > 0)
+    return sortedProducts
   }, [category, sortOrder])
 
-  const visibleProductCount = groupedProducts.reduce(
-    (count, group) => count + group.products.length,
-    0,
-  )
+  const visibleProductCount = visibleProducts.length
 
   return (
     <main className="mx-auto min-h-[60vh] max-w-screen-2xl px-4 py-10 sm:px-5 lg:px-6 lg:py-16">
@@ -92,52 +95,36 @@ export function ShopCatalog() {
             Products
           </h2>
           <div className="mt-4 space-y-5" aria-label="Browse products by type">
-            <button
-              type="button"
-              onClick={() => setCategory("All products")}
-              aria-pressed={category === "All products"}
-              className={`text-sm font-semibold transition-colors ${
-                category === "All products"
-                  ? "text-primary"
-                  : "text-foreground hover:text-primary"
-              }`}
-            >
-              All products
-            </button>
-            {PRODUCT_CATEGORIES.map((productCategory) => {
-              const categoryProducts = PRODUCTS.filter(
-                (product) => product.category === productCategory,
-              )
-
-              return (
-                <section key={productCategory}>
-                  <button
-                    type="button"
-                    onClick={() => setCategory(productCategory)}
-                    aria-pressed={category === productCategory}
-                    className={`text-base font-bold transition-colors ${
-                      category === productCategory
-                        ? "text-primary"
-                        : "text-foreground hover:text-primary"
-                    }`}
-                  >
-                    {productCategory}
-                  </button>
-                  <ul className="mt-2 space-y-2 border-l border-border pl-3">
-                    {categoryProducts.map((product) => (
-                      <li key={product.href}>
+            {PRODUCT_CATEGORIES.map((productCategory) => (
+              <section key={productCategory}>
+                <button
+                  type="button"
+                  onClick={() => setCategory(productCategory)}
+                  aria-pressed={category === productCategory}
+                  className={`block text-base font-bold transition-colors ${
+                    category === productCategory
+                      ? "text-primary"
+                      : "text-foreground hover:text-primary"
+                  }`}
+                >
+                  {productCategory}
+                </button>
+                <ul className="mt-2 space-y-2 border-l border-border pl-3">
+                  {PRODUCTS.filter((product) => product.category === productCategory).map(
+                    (product) => (
+                      <li key={product.slug}>
                         <Link
                           href={product.href}
-                          className="text-sm text-muted-foreground transition-colors hover:text-primary"
+                          className="text-sm leading-snug text-muted-foreground transition-colors hover:text-primary"
                         >
-                          {product.catalogLabel}
+                          {product.title}
                         </Link>
                       </li>
-                    ))}
-                  </ul>
-                </section>
-              )
-            })}
+                    ),
+                  )}
+                </ul>
+              </section>
+            ))}
           </div>
         </aside>
 
@@ -169,108 +156,87 @@ export function ShopCatalog() {
             </label>
           </div>
 
-          <div className="space-y-12">
-            {groupedProducts.map((group) => (
-              <section key={group.category} aria-labelledby={`category-${group.category}`}>
-                <h2
-                  id={`category-${group.category}`}
-                  className="mb-5 border-b border-border pb-3 font-heading text-3xl font-bold text-foreground"
+          <div className="grid gap-x-4 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {visibleProducts.map((product) => {
+              const favorite: FavoriteItem = {
+                slug: product.slug,
+                href: product.href,
+                title: product.title,
+                subtitle: product.subtitle,
+                theme: product.theme,
+                imageSrc: product.imageSrc,
+                price: getShopPrice(product.price),
+                quantity: 1,
+              }
+
+              return (
+                <article
+                  key={product.href}
+                  className="group relative overflow-hidden rounded-2xl border border-border bg-card text-left transition-shadow hover:shadow-md"
                 >
-                  {group.category}
-                </h2>
+                  <Link href={product.href} className="block">
+                    <div className="relative aspect-square overflow-hidden bg-secondary/30">
+                      <span className="absolute left-3 top-3 z-10 rounded-full bg-primary px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-primary-foreground">
+                        {product.category}
+                      </span>
+                      <Image
+                        src={product.imageSrc || "/placeholder.jpg"}
+                        alt={product.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                        className="object-cover transition-opacity duration-300 group-hover:opacity-0"
+                      />
+                      {product.previewSrc ? (
+                        <Image
+                          src={product.previewSrc}
+                          alt=""
+                          fill
+                          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                          className="object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                        />
+                      ) : null}
+                    </div>
 
-                <div className="grid gap-x-4 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
-                  {group.products.map((product) => {
-                    const favorite: FavoriteItem = {
-                      slug: product.slug,
-                      href: product.href,
-                      title: product.title,
-                      subtitle: product.subtitle,
-                      theme: product.theme,
-                      imageSrc: product.imageSrc,
-                      price: getShopPrice(product.price),
-                      quantity: 1,
+                    <div className="p-4">
+                      <p className="mb-1 text-[11px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
+                        {product.theme}
+                      </p>
+                      <h3 className="font-heading text-lg font-medium text-foreground">
+                        {product.title}
+                      </h3>
+                      {product.subtitle ? (
+                        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                          {product.subtitle}
+                        </p>
+                      ) : null}
+                      <p className="mt-3 text-sm font-medium text-primary">
+                        {formatShopPrice(product.price)}
+                      </p>
+                    </div>
+                  </Link>
+
+                  <button
+                    type="button"
+                    onClick={() => toggleFavorite(favorite)}
+                    className={`absolute right-3 top-3 z-10 flex size-8 items-center justify-center rounded-full bg-background/90 transition-colors ${
+                      isFavorite(product.slug)
+                        ? "text-primary"
+                        : "text-foreground hover:text-primary"
+                    }`}
+                    aria-label={
+                      isFavorite(product.slug)
+                        ? `Remove ${product.title} from favourites`
+                        : `Add ${product.title} to favourites`
                     }
-
-                    return (
-                      <article
-                        key={product.href}
-                        className="group relative overflow-hidden rounded-2xl border border-border bg-card text-left transition-shadow hover:shadow-md"
-                      >
-                        <Link href={product.href} className="block">
-                          <div className="relative aspect-square overflow-hidden bg-secondary/30">
-                            <span className="absolute left-3 top-3 z-10 rounded-full bg-primary px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-primary-foreground">
-                              {product.category}
-                            </span>
-                            <Image
-                              src={product.imageSrc || "/placeholder.jpg"}
-                              alt={product.title}
-                              fill
-                              sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                              className={`${
-                                product.category === "Bottles"
-                                  ? "object-contain p-4"
-                                  : "object-cover"
-                              } transition-opacity duration-300 group-hover:opacity-0`}
-                            />
-                            {product.previewSrc ? (
-                              <Image
-                                src={product.previewSrc}
-                                alt=""
-                                fill
-                                sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                                className={`${
-                                  product.category === "Bottles"
-                                    ? "object-contain p-4"
-                                    : "object-cover"
-                                } opacity-0 transition-opacity duration-300 group-hover:opacity-100`}
-                              />
-                            ) : null}
-                          </div>
-
-                          <div className="p-4">
-                            <p className="mb-1 text-[11px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
-                              {product.theme}
-                            </p>
-                            <h3 className="font-heading text-lg font-medium text-foreground">
-                              {product.catalogLabel}
-                            </h3>
-                            {product.subtitle ? (
-                              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                                {product.subtitle}
-                              </p>
-                            ) : null}
-                            <p className="mt-3 text-sm font-medium text-primary">
-                              {formatShopPrice(product.price)}
-                            </p>
-                          </div>
-                        </Link>
-
-                        <button
-                          type="button"
-                          onClick={() => toggleFavorite(favorite)}
-                          className={`absolute right-3 top-3 z-10 flex size-8 items-center justify-center rounded-full bg-background/90 transition-colors ${
-                            isFavorite(product.slug)
-                              ? "text-primary"
-                              : "text-foreground hover:text-primary"
-                          }`}
-                          aria-label={
-                            isFavorite(product.slug)
-                              ? `Remove ${product.title} from favourites`
-                              : `Add ${product.title} to favourites`
-                          }
-                        >
-                          <Heart
-                            aria-hidden="true"
-                            className={`size-4 ${isFavorite(product.slug) ? "fill-current" : ""}`}
-                          />
-                        </button>
-                      </article>
-                    )
-                  })}
-                </div>
-              </section>
-            ))}
+                  >
+                    <Heart
+                      aria-hidden="true"
+                      className={`size-4 ${isFavorite(product.slug) ? "fill-current" : ""}`}
+                    />
+                  </button>
+                </article>
+              )
+            })}
           </div>
         </section>
       </div>

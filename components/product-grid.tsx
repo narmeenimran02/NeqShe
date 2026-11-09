@@ -10,69 +10,78 @@ type TrendingProduct = {
   price?: number | string
 }
 
-const featuredProducts: TrendingProduct[] = [
-  {
-    ...tumblerProducts[0],
-    title: "Be You Tiful Tumbler",
-    imageSrc: "/products/trending/be-you-tumbler.jpg",
-    href: "/shop/tumblers",
-  },
-  {
-    ...mugProducts[0],
-    title: "Coffee Makes Everything Better Mug",
-    imageSrc: "/products/trending/coffee-mug.jpg",
-    href: "/shop/mugs",
-  },
-  {
-    ...bottleProducts[1],
-    title: "Personalised Name Bottle",
-    imageSrc: "/products/trending/personalised-bottle.jpg",
-    href: "/shop/bottles",
-  },
-]
 
-const secondRowProducts: TrendingProduct[] = [
+
+const remainingProducts: TrendingProduct[] = [
   {
     slug: "be-your-own-hero-tumbler",
     title: "Be Your Own Hero Tumbler",
     imageSrc: "/products/trending/be-your-own-hero-tumbler.jpg",
-    href: "/shop/tumblers",
+    href: "/shop/tumblers/be-your-own-hero-tumbler",
     price: 28,
   },
   {
     slug: "take-time-for-yourself-tumbler",
     title: "Take Time for Yourself Tumbler",
     imageSrc: "/products/trending/take-time-for-yourself-tumbler.jpg",
-    href: "/shop/tumblers",
+    href: "/shop/tumblers/take-time-for-yourself-tumbler",
     price: 28,
+  },
+  {
+    ...mugProducts[0],
+    title: "Coffee Makes Everything Better Mug",
+    imageSrc: "/products/trending/coffee-mug.jpg",
+    href: "/shop/mugs/coffee-makes-everything-better-mug",
+    price: 28,
+  },
+]
+
+const firstRowProducts: TrendingProduct[] = [
+  {
+    ...tumblerProducts[0],
+    title: "Be You Tiful Tumbler",
+    imageSrc: "/products/trending/be-you-tumbler.jpg",
+    href: "/shop/tumblers/be-you-tiful-tumbler",
   },
   {
     slug: "run-your-race-bottle",
     title: "Run Your Race Bottle",
     imageSrc: "/products/trending/run-your-race-bottle.jpg",
-    href: "/shop/bottles",
-    price: 28,
+    href: "/shop/bottles/run-your-race-bottle",
+  },
+  {
+    ...bottleProducts[1],
+    title: "Personalised Name Bottle",
+    imageSrc: "/products/trending/personalised-bottle.jpg",
+    href: "/shop/bottles/personalised-bottle",
   },
 ]
 
-const trendingProducts: TrendingProduct[] = [
-  ...featuredProducts,
-  ...secondRowProducts,
+const secondRowProducts: TrendingProduct[] = [
   {
     slug: "strong-enough-bottle",
     title: "Strong Enough Bottle",
     imageSrc: "/products/trending/strong-enough-bottle.jpg",
+    href: "/shop/bottles/strong-enough-bottle",
   },
   {
     slug: "personalised-initial-tumbler",
     title: "Personalised Initial Tumbler",
     imageSrc: "/products/trending/personalised-initial-tumbler.jpg",
+    href: "/shop/tumblers/personalised-initial-tumbler",
   },
   {
     slug: "personalised-kids-bottle",
     title: "Personalised Kids Bottle",
     imageSrc: "/products/trending/personalised-kids-bottle.jpg",
+    href: "/shop/bottles/personalised-kids-bottle",
   },
+]
+
+const trendingProducts: TrendingProduct[] = [
+  ...firstRowProducts,
+  ...secondRowProducts,
+  ...remainingProducts,
 ]
 
 export function ProductGrid() {
@@ -87,7 +96,7 @@ export function ProductGrid() {
           {trendingProducts.map((product) => {
             const card = (
               <article>
-                <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-card">
+                <div className="relative aspect-4/3 overflow-hidden rounded-xl bg-card">
                   {product.imageSrc ? (
                     <Image
                       src={product.imageSrc}

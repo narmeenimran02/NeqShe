@@ -39,6 +39,16 @@ export function ProductDetailView({ product, backHref, backLabel }: ProductDetai
   return (
     <div className="min-h-dvh bg-background">
       <main className="mx-auto max-w-screen-2xl px-4 py-16 sm:px-5 lg:px-6 lg:py-24">
+        {product.slug === "be-you-tiful-tumbler" ? (
+          <Image
+            src="/products/trending/products-banner.jpg"
+            alt="Sleek tumbler product details and specifications"
+            width={1780}
+            height={566}
+            priority
+            className="mb-8 h-auto w-full rounded-2xl"
+          />
+        ) : null}
         <Link href={backHref} className="mb-8 inline-flex text-sm font-medium text-primary hover:underline">
           {backLabel}
         </Link>
