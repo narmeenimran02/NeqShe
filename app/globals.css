@@ -152,3 +152,44 @@
     font-family: var(--font-heading);
   }
 }
+
+.trending-carousel-viewport {
+  container-type: inline-size;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.trending-carousel-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.trending-carousel-track {
+  display: flex;
+  gap: 0.5rem;
+  width: max-content;
+}
+
+.trending-carousel-card {
+  flex: 0 0 calc((100cqw - 2rem) / 5);
+  scroll-snap-align: start;
+}
+
+@media (max-width: 1023px) {
+  .trending-carousel-card {
+    flex-basis: calc((100cqw - 1.5rem) / 4);
+  }
+}
+
+@media (max-width: 767px) {
+  .trending-carousel-card {
+    flex-basis: calc((100cqw - 1rem) / 3);
+  }
+}
+
+@media (max-width: 479px) {
+  .trending-carousel-card {
+    flex-basis: calc((100cqw - 0.5rem) / 2);
+  }
+}
