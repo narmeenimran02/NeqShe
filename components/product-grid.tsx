@@ -101,8 +101,7 @@ const designOptions = [
   { title: "Same Me, Bigger Goals", imageSrc: "/designs/khirred-same-me-bigger-goals.jpg" },
   { title: "Positive Mind, Good Vibes", imageSrc: "/designs/sarah-positive-mind.jpg" },
   { title: "Be You Tiful", imageSrc: "/designs/atiya-be-you-tiful.jpg" },
-  { title: "Stronger Than Yesterday", imageSrc: "/designs/stronger-than-yesterday.jpg" },
-  { title: "New Design", imageSrc: null },
+  { title: "Stronger Than Yesterday - Pauline", imageSrc: "/designs/tumbler-pauline.jpg" },
 ]
 
 const carouselDesigns = designOptions.map((design, index) => ({
@@ -205,21 +204,13 @@ export function ProductGrid() {
                     >
                       <article>
                         <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-card">
-                          {design.imageSrc ? (
-                            <Image
-                              src={design.imageSrc}
-                              alt={design.title}
-                              fill
-                              sizes="(max-width: 480px) 50vw, (max-width: 767px) 33vw, (max-width: 1023px) 25vw, 20vw"
-                              className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-                            />
-                          ) : (
-                            <div
-                              role="img"
-                              aria-label="New design image coming soon"
-                              className="absolute inset-0 bg-black"
-                            />
-                          )}
+                          <Image
+                            src={design.imageSrc}
+                            alt={design.title}
+                            fill
+                            sizes="(max-width: 480px) 50vw, (max-width: 767px) 33vw, (max-width: 1023px) 25vw, 20vw"
+                            className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                          />
                         </div>
                         <div className="px-1 pt-2 sm:px-2 sm:pt-3">
                           <h3 className="font-sans text-sm font-thin leading-snug tracking-[0.08em] text-foreground underline-offset-4 group-hover:underline sm:text-base">
