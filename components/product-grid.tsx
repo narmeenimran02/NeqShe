@@ -81,8 +81,12 @@ const secondRowProducts: TrendingProduct[] = [
 ]
 
 const trendingProducts: TrendingProduct[] = [
-  ...firstRowProducts,
-  ...secondRowProducts,
+  firstRowProducts[0],
+  secondRowProducts[1],
+  secondRowProducts[0],
+  secondRowProducts[2],
+  firstRowProducts[1],
+  firstRowProducts[2],
   ...remainingProducts,
 ]
 
@@ -98,12 +102,12 @@ const designOptions = [
   { title: "Positive Mind, Good Vibes", imageSrc: "/designs/sarah-positive-mind.jpg" },
   { title: "Be You Tiful", imageSrc: "/designs/atiya-be-you-tiful.jpg" },
   { title: "Stronger Than Yesterday", imageSrc: "/designs/stronger-than-yesterday.jpg" },
+  { title: "New Design", imageSrc: null },
 ]
 
-const carouselDesigns = designOptions.slice(0, 9).map((design, index) => ({
+const carouselDesigns = designOptions.map((design, index) => ({
   ...design,
-  slug: trendingProducts[index].slug,
-  href: trendingProducts[index].href,
+  slug: `design-${index}`,
 }))
 
 export function ProductGrid() {
@@ -164,7 +168,7 @@ export function ProductGrid() {
     <>
       <section id="designs" className="border-t border-border/60 bg-secondary/20">
         <div className="w-full px-2 pt-8 pb-12 sm:px-3 sm:pt-8 sm:pb-14 lg:px-4 lg:pt-10 lg:pb-16">
-          <h2 className="mb-6 text-center font-sans text-2xl font-thin uppercase leading-tight tracking-[0.16em] text-foreground sm:mb-8 sm:text-3xl">
+          <h2 className="mb-6 text-center font-sans text-xl font-thin uppercase leading-tight tracking-[0.16em] text-foreground sm:mb-8 sm:text-2xl">
             Designs to pick from
           </h2>
 
@@ -191,7 +195,7 @@ export function ProductGrid() {
                   carouselDesigns.map((design, index) => (
                     <Link
                       key={`${set}-${design.slug}`}
-                      href={design.href ?? "#designs"}
+                      href="#designs"
                       data-design-card
                       data-set={set}
                       data-set-start={index === 0 ? set : undefined}
@@ -201,13 +205,21 @@ export function ProductGrid() {
                     >
                       <article>
                         <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-card">
-                          <Image
-                            src={design.imageSrc}
-                            alt={design.title}
-                            fill
-                            sizes="(max-width: 480px) 50vw, (max-width: 767px) 33vw, (max-width: 1023px) 25vw, 20vw"
-                            className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-                          />
+                          {design.imageSrc ? (
+                            <Image
+                              src={design.imageSrc}
+                              alt={design.title}
+                              fill
+                              sizes="(max-width: 480px) 50vw, (max-width: 767px) 33vw, (max-width: 1023px) 25vw, 20vw"
+                              className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                            />
+                          ) : (
+                            <div
+                              role="img"
+                              aria-label="New design image coming soon"
+                              className="absolute inset-0 bg-black"
+                            />
+                          )}
                         </div>
                         <div className="px-1 pt-2 sm:px-2 sm:pt-3">
                           <h3 className="font-sans text-sm font-thin leading-snug tracking-[0.08em] text-foreground underline-offset-4 group-hover:underline sm:text-base">
@@ -236,7 +248,7 @@ export function ProductGrid() {
 
       <section id="shop" className="border-t border-border/60">
         <div className="w-full px-2 py-10 sm:px-3 sm:py-12 lg:px-4 lg:py-14">
-          <h2 className="mb-6 text-center font-sans text-2xl font-thin uppercase leading-tight tracking-[0.16em] text-foreground sm:mb-8 sm:text-3xl">
+          <h2 className="mb-6 text-center font-sans text-xl font-thin uppercase leading-tight tracking-[0.16em] text-foreground sm:mb-8 sm:text-2xl">
             Trending Products
           </h2>
 
