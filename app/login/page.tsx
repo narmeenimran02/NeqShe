@@ -39,7 +39,7 @@ export default function LoginPage() {
           <p className="font-heading text-4xl text-primary">Neqshe</p>
           <h1 className="mt-4 text-2xl font-medium tracking-tight">Under Construction</h1>
           <p className="mt-2 text-sm text-muted-foreground">
-            Website under construction.
+            Website UNDER construction.
           </p>
         </div>
 
