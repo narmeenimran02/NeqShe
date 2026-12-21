@@ -2,10 +2,15 @@ import { NextRequest, NextResponse } from 'next/server'
 
 export function middleware(request: NextRequest) {
   if (request.nextUrl.pathname === '/login') {
-    return NextResponse.redirect(new URL('/', request.url))
+    return NextResponse.next()
   }
 
-  return NextResponse.next()
+  if (request.cookies.get('site_auth')?.value === 'authenticated') {
+    return NextResponse.next()
+  }
+
+  const loginUrl = new URL('/login', request.url)
+  return NextResponse.redirect(loginUrl)
 }
 
 export const config = {
