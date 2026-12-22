@@ -3,7 +3,6 @@ import type { Metadata, Viewport } from 'next'
 import { Geist, Geist_Mono, Cormorant_Garamond } from 'next/font/google'
 import { BasketProvider } from '@/components/basket-provider'
 import { SiteHeader } from '@/components/site-header'
-import { SessionUnload } from '@/components/session-unload'
 import './globals.css'
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
@@ -60,7 +59,6 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable} bg-background`}
     >
       <body className="font-sans antialiased">
-        <SessionUnload />
         <BasketProvider>
           <SiteHeader />
           {children}
