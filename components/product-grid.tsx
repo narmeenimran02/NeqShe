@@ -203,13 +203,13 @@ export function ProductGrid() {
                       className="trending-carousel-card group text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <article>
-                        <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-card">
+                        <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
                           <Image
                             src={design.imageSrc}
                             alt={design.title}
                             fill
                             sizes="(max-width: 480px) 50vw, (max-width: 767px) 33vw, (max-width: 1023px) 25vw, 20vw"
-                            className="object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                            className="object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
                           />
                         </div>
                         <div className="px-1 pt-2 sm:px-2 sm:pt-3">
